@@ -29,7 +29,7 @@ const (
 	KindLocalModelFile ComponentKind = "local-model-file" // weights on disk / in image
 	// KindHubModel is a model named by a hub repo id — pulled at build or run
 	// time and executed by the user, not called over someone else's API. It is
-	// neither of its neighbours: hosted-llm means "an API model reference",
+	// neither of its neighbors: hosted-llm means "an API model reference",
 	// which gets the external-dependency and provider-lifetime implications
 	// wrong for weights you run yourself; local-model-file means "these bytes",
 	// identified by content hash, and a repo id is not a file at scan time.
