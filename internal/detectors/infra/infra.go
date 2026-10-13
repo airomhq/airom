@@ -8,18 +8,46 @@ import (
 	"github.com/airomhq/airom/pkg/airom/detect"
 )
 
-// imageSignatures maps a base-image substring to the serving tool it names.
+// imageSignatures maps a base-image substring to the component it names.
 // Checked in order; the first substring the reference contains wins.
+//
+// Name and provider deliberately match what the vectordb rule packs claim, so
+// a project that runs qdrant in compose AND talks to it from Python folds into
+// ONE component rather than two that happen to share a word. (The assembler
+// keys on kind+name+provider; disagreeing on any of them splits the entry.)
 var imageSignatures = []struct {
 	substr string
 	tool   string
+	kind   airom.ComponentKind // zero value means KindInfra
+	prov   string
 }{
-	{"ollama/ollama", "ollama"},
-	{"vllm/vllm-openai", "vllm"},
-	{"vllm/vllm", "vllm"},
-	{"huggingface/text-generation-inference", "tgi"},
-	{"nvidia/tritonserver", "triton"},
-	{"rayproject/ray", "ray"},
+	{"ollama/ollama", "ollama", "", ""},
+	{"vllm/vllm-openai", "vllm", "", ""},
+	{"vllm/vllm", "vllm", "", ""},
+	{"huggingface/text-generation-inference", "tgi", "", ""},
+	{"nvidia/tritonserver", "triton", "", ""},
+	{"rayproject/ray", "ray", "", ""},
+
+	// Vector databases. A deployed vector store is as much a part of the AI
+	// graph as the model that queries it, and the rule packs already name
+	// these — they were simply invisible when the only evidence was an image.
+	{"qdrant/qdrant", "qdrant", airom.KindVectorDB, "qdrant"},
+	{"semitechnologies/weaviate", "weaviate", airom.KindVectorDB, "weaviate"},
+	{"cr.weaviate.io/semitechnologies/weaviate", "weaviate", airom.KindVectorDB, "weaviate"},
+	{"milvusdb/milvus", "milvus", airom.KindVectorDB, "milvus"},
+	{"zilliz/milvus", "milvus", airom.KindVectorDB, "milvus"},
+	{"chromadb/chroma", "chroma", airom.KindVectorDB, "chroma"},
+	// pgvector and redis-stack only: the capability lives in those images, not
+	// in `postgres:16` or `redis:7`, and calling every Postgres a vector store
+	// would be a guess dressed as a finding.
+	{"pgvector/pgvector", "pgvector", airom.KindVectorDB, "pgvector"},
+	{"ankane/pgvector", "pgvector", airom.KindVectorDB, "pgvector"},
+	{"redis/redis-stack", "redis", airom.KindVectorDB, "redis"},
+	{"redislabs/redisearch", "redis", airom.KindVectorDB, "redis"},
+	// Elasticsearch and OpenSearch are NOT listed. Both serve vector search,
+	// but only when a mapping declares a dense_vector/knn_vector field — which
+	// the image reference cannot tell us. Claiming one from `elasticsearch:8`
+	// alone would report a capability the deployment may not use.
 }
 
 // aiEnvKeys are environment variables that signal AI serving infrastructure.
@@ -112,20 +140,27 @@ func modelEnvFinding(value string, line int) detect.Finding {
 	}
 }
 
-// matchImage returns the serving tool named by a base-image reference.
-func matchImage(ref string) (string, bool) {
+// matchImage returns the component named by a base-image reference: its
+// name, kind (infra unless the signature says otherwise) and provider.
+func matchImage(ref string) (string, airom.ComponentKind, string, bool) {
 	for _, sig := range imageSignatures {
 		if strings.Contains(ref, sig.substr) {
-			return sig.tool, true
+			kind := sig.kind
+			if kind == "" {
+				kind = airom.KindInfra
+			}
+			return sig.tool, kind, sig.prov, true
 		}
 	}
-	return "", false
+	return "", "", "", false
 }
 
 // hit is one recognized serving tool with the endpoint and env keys scoped
 // to it (attributed by proximity during the line scan).
 type hit struct {
 	tool     string
+	kind     airom.ComponentKind
+	prov     string
 	line     int
 	conf     airom.Confidence
 	endpoint string
@@ -133,8 +168,11 @@ type hit struct {
 }
 
 // newHit starts a hit for a tool at a 1-based line.
-func newHit(tool string, line int, conf airom.Confidence) *hit {
-	return &hit{tool: tool, line: line, conf: conf, envKeys: map[string]bool{}}
+func newHit(tool string, kind airom.ComponentKind, prov string, line int, conf airom.Confidence) *hit {
+	if kind == "" {
+		kind = airom.KindInfra
+	}
+	return &hit{tool: tool, kind: kind, prov: prov, line: line, conf: conf, envKeys: map[string]bool{}}
 }
 
 // addEnv records every AI env key mentioned on a line.
@@ -148,7 +186,7 @@ func (h *hit) addEnv(line string) {
 
 // finding renders the hit as a detector finding.
 func (h *hit) finding() detect.Finding {
-	claim := detect.ComponentClaim{Kind: airom.KindInfra, Name: h.tool}
+	claim := detect.ComponentClaim{Kind: h.kind, Name: h.tool, Provider: h.prov}
 	if h.endpoint != "" {
 		claim.Infra = &detect.InfraClaim{Endpoint: h.endpoint}
 	}

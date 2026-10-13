@@ -4,6 +4,7 @@ import (
 	"context"
 	"strings"
 
+	"github.com/airomhq/airom/pkg/airom"
 	"github.com/airomhq/airom/pkg/airom/detect"
 )
 
@@ -55,9 +56,9 @@ func (d *Dockerfile) DetectFile(_ context.Context, f *detect.File) ([]detect.Fin
 			// port/env leaks onto an earlier recognized AI base image. (Phase 10
 			// review, detectors finding.)
 			cur = nil
-			if tool, ok := matchImage(arg); ok && !seen[tool] {
+			if tool, kind, prov, ok := matchImage(arg); ok && !seen[tool] {
 				seen[tool] = true
-				cur = newHit(tool, i+1, 0.75)
+				cur = newHit(tool, kind, prov, i+1, 0.75)
 				hits = append(hits, cur)
 			}
 		case "EXPOSE":
@@ -74,7 +75,7 @@ func (d *Dockerfile) DetectFile(_ context.Context, f *detect.File) ([]detect.Fin
 			// image named Ollama has matched.
 			if cur == nil && strings.Contains(line, "OLLAMA_HOST") && !seen["ollama"] {
 				seen["ollama"] = true
-				cur = newHit("ollama", i+1, 0.7)
+				cur = newHit("ollama", airom.KindInfra, "", i+1, 0.7)
 				hits = append(hits, cur)
 			}
 			if cur != nil {

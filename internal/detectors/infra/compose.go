@@ -62,10 +62,28 @@ func (c *Compose) DetectFile(_ context.Context, f *detect.File) ([]detect.Findin
 			// one. Otherwise an unrelated later service's port/env leaks onto an
 			// earlier AI hit. (Phase 10 review, detectors finding.)
 			cur = nil
-			if tool, ok := matchImage(ref); ok && !seen[tool] {
+			if tool, kind, prov, ok := matchImage(ref); ok && !seen[tool] {
 				seen[tool] = true
-				cur = newHit(tool, i+1, 0.75)
+				cur = newHit(tool, kind, prov, i+1, 0.75)
 				hits = append(hits, cur)
+			}
+			continue
+		}
+		// Flow-style service maps — `llm: {image: "ollama/ollama:0.1.20"}` — are
+		// valid compose and common in compact files. A flow map carries its
+		// ports and env inline, so unlike a block-style image it opens nothing
+		// for later lines to attribute to: cur stays nil.
+		if flows := composeFlowServices(line); len(flows) > 0 {
+			cur = nil
+			for _, fs := range flows {
+				tool, kind, prov, ok := matchImage(fs.image)
+				if !ok || seen[tool] {
+					continue
+				}
+				seen[tool] = true
+				h := newHit(tool, kind, prov, i+1, 0.75)
+				h.endpoint = fs.port
+				hits = append(hits, h)
 			}
 			continue
 		}
@@ -91,6 +109,70 @@ func composeImage(line string) (string, bool) {
 		return "", false
 	}
 	return strings.Trim(strings.TrimSpace(rest), `"'`), true
+}
+
+// flowService is one service declared inside a flow-style map on a single line.
+type flowService struct {
+	image string
+	port  string // host port, when the map also declares ports inline
+}
+
+// composeFlowServices returns every service declared in a flow-style map on
+// this line. `image:` counts only in KEY position — directly after `{` or `,` —
+// so a value that merely contains the word, as in
+// `command: ["--image: ollama/ollama:9.9.9"]`, is not mistaken for a service.
+//
+// This stays a line scan, like the rest of this detector: it reads one flow map
+// per `{`, which covers the compact forms people actually write, and does not
+// attempt nested or multi-line flow collections.
+func composeFlowServices(line string) []flowService {
+	var out []flowService
+	for i := 0; i < len(line); i++ {
+		if line[i] != '{' && line[i] != ',' {
+			continue
+		}
+		j := i + 1
+		for j < len(line) && (line[j] == ' ' || line[j] == '\t') {
+			j++
+		}
+		rest, ok := strings.CutPrefix(line[j:], "image:")
+		if !ok {
+			continue
+		}
+		val := rest
+		if k := strings.IndexAny(val, ",}"); k >= 0 {
+			val = val[:k]
+		}
+		img := strings.Trim(strings.TrimSpace(val), `"'`)
+		if img == "" {
+			continue
+		}
+		out = append(out, flowService{image: img, port: flowPort(line[i:])})
+	}
+	return out
+}
+
+// flowPort reads the first host port from an inline `ports: [...]` in the same
+// flow map, so a flow-style service keeps the endpoint its block-style
+// equivalent would have carried.
+func flowPort(seg string) string {
+	k := strings.Index(seg, "ports:")
+	if k < 0 {
+		return ""
+	}
+	v := seg[k+len("ports:"):]
+	if b := strings.IndexByte(v, '['); b >= 0 {
+		v = v[b+1:]
+	}
+	if e := strings.IndexAny(v, "]},"); e >= 0 {
+		v = v[:e]
+	}
+	v = strings.Trim(strings.TrimSpace(v), `"'`)
+	if v == "" || v[0] < '0' || v[0] > '9' {
+		return ""
+	}
+	host, _, _ := strings.Cut(v, ":")
+	return digitsBefore(host, '/')
 }
 
 // composePort extracts the host port from a ports list item such as

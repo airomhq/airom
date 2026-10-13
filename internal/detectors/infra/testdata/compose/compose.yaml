@@ -10,3 +10,33 @@ services:
     image: redis:7
     ports:
       - "6379:6379"
+
+# Flow-style service maps are valid compose and common in compact files.
+# The line-scanner only matched a line that STARTED with `image:`, so these
+# were invisible — the service simply did not exist as far as the scan knew.
+  llm: {image: "ollama/ollama:0.1.20"}
+  infer: {image: 'vllm/vllm-openai:v0.4.2', ports: ["8000:8000"]}
+# A value that merely contains the word must NOT be read as a key.
+  notanimage:
+    command: ["--image: ollama/ollama:9.9.9"]
+
+# Vector databases: a deployed vector store is part of the AI graph, and these
+# were invisible when the only evidence was an image reference.
+  qdrant:
+    image: qdrant/qdrant:v1.1.0
+    ports:
+      - "6333:6333"
+  weav:
+    image: semitechnologies/weaviate:1.24.1
+  milvus:
+    image: milvusdb/milvus:v2.4.0
+  chroma:
+    image: chromadb/chroma:0.5.5
+  pgv:
+    image: pgvector/pgvector:pg16
+  redisstack:
+    image: redis/redis-stack:7.2.0
+# NOT vector stores: the capability is not in these images, and the earlier
+# `db: postgres:16` / `cache: redis:7` services above must stay unclaimed.
+  es:
+    image: elasticsearch:8.13.0

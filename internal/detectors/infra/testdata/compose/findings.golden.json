@@ -1,5 +1,238 @@
 {
-  "compose.yaml": null,
+  "compose.yaml": [
+    {
+      "Claim": {
+        "Kind": "infra",
+        "Name": "ollama",
+        "Group": "",
+        "Version": "",
+        "Provider": "",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": null,
+        "Data": null,
+        "Infra": null,
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 17
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.75
+      },
+      "Relations": null
+    },
+    {
+      "Claim": {
+        "Kind": "infra",
+        "Name": "vllm",
+        "Group": "",
+        "Version": "",
+        "Provider": "",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": null,
+        "Data": null,
+        "Infra": {
+          "Endpoint": "8000",
+          "Region": "",
+          "Deployment": ""
+        },
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 18
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.75
+      },
+      "Relations": null
+    },
+    {
+      "Claim": {
+        "Kind": "vector-db",
+        "Name": "qdrant",
+        "Group": "",
+        "Version": "",
+        "Provider": "qdrant",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": null,
+        "Data": null,
+        "Infra": {
+          "Endpoint": "6333",
+          "Region": "",
+          "Deployment": ""
+        },
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 26
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.75
+      },
+      "Relations": null
+    },
+    {
+      "Claim": {
+        "Kind": "vector-db",
+        "Name": "weaviate",
+        "Group": "",
+        "Version": "",
+        "Provider": "weaviate",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": null,
+        "Data": null,
+        "Infra": null,
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 30
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.75
+      },
+      "Relations": null
+    },
+    {
+      "Claim": {
+        "Kind": "vector-db",
+        "Name": "milvus",
+        "Group": "",
+        "Version": "",
+        "Provider": "milvus",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": null,
+        "Data": null,
+        "Infra": null,
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 32
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.75
+      },
+      "Relations": null
+    },
+    {
+      "Claim": {
+        "Kind": "vector-db",
+        "Name": "chroma",
+        "Group": "",
+        "Version": "",
+        "Provider": "chroma",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": null,
+        "Data": null,
+        "Infra": null,
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 34
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.75
+      },
+      "Relations": null
+    },
+    {
+      "Claim": {
+        "Kind": "vector-db",
+        "Name": "pgvector",
+        "Group": "",
+        "Version": "",
+        "Provider": "pgvector",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": null,
+        "Data": null,
+        "Infra": null,
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 36
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.75
+      },
+      "Relations": null
+    },
+    {
+      "Claim": {
+        "Kind": "vector-db",
+        "Name": "redis",
+        "Group": "",
+        "Version": "",
+        "Provider": "redis",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": null,
+        "Data": null,
+        "Infra": null,
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 38
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.75
+      },
+      "Relations": null
+    }
+  ],
   "docker-compose.yml": [
     {
       "Claim": {
