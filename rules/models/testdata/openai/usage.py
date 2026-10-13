@@ -62,3 +62,23 @@ adapter = "gpt-neo-125m"  # not an OpenAI id and not in a model= position
 
 # airom-ok: openai/chat-call
 existing = client.chat.completions.retrieve("resp_123")
+
+# A LangChain wrapper around a model OpenAI shut off in January 2024. The
+# wrapper class is irrelevant — model_name= is read the same way for every
+# one of them — so what was missing was the id itself. (Issue #35.)
+# airom: openai/legacy-completion-literal
+legacy = OpenAI(model_name="text-davinci-003", temperature=0)
+
+# airom: openai/legacy-completion-literal
+edit = client.completions.create(model="code-davinci-002", prompt="x")
+
+# The 002 bases are a different, still-served family and belong to the media
+# rule, which already claims them. This rule must not also fire, or one line
+# would corroborate itself.
+# airom-ok: openai/legacy-completion-literal
+base = OpenAI(model_name="davinci-002")
+
+# A bare family word is not evidence enough to stamp provider=openai on it:
+# `ada` is a live Python package and a person's name.
+# airom-ok: openai/legacy-completion-literal
+ambiguous = Thing(model="ada")

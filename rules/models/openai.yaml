@@ -47,6 +47,37 @@ rules:
     claim: { name: "${model}" }
     confidence: 0.85
 
+  # The InstructGPT completion family: text-davinci-003 and its siblings.
+  #
+  # Why a third rule rather than a branch in either of the two above. The
+  # lifecycle catalog is about to carry these ids, and neither existing pattern
+  # can reach them: openai/model-literal requires a gpt-/chatgpt-/o-series
+  # prefix, and openai/media-model-literal's `(?:babbage|davinci)-\d{3}` matches
+  # the 002 BASE models and stops at the `text-` prefix the InstructGPT ids
+  # carry. So `OpenAI(model_name="text-davinci-003")` — a model OpenAI shut off
+  # in January 2024 — was detected by nothing at all, while
+  # `ChatOpenAI(model_name="gpt-4")` in the same file was.
+  #
+  # The reported symptom was a per-class gap in the LangChain wrappers. It is
+  # not: the key matcher `[a-z0-9_]*model[a-z0-9_]*` is class-agnostic, and
+  # OpenAI(model_name="davinci-002") already resolved. The gap was always the
+  # model ID.
+  #
+  # The three-digit suffix is required. Bare `ada`, `curie` and `babbage` were
+  # also model ids once, but `ada` is a live Python package and a person's name,
+  # and a bare word in a model= position is not evidence enough to stamp
+  # provider=openai on. A missed legacy id costs a lifecycle warning; a wrong
+  # one puts someone else's model in the AIBOM.
+  - id: openai/legacy-completion-literal
+    kind: hosted-llm
+    provider: openai
+    languages: [python, javascript, typescript, go, java, rust, csharp, kotlin]
+    keywords: ["text-davinci", "text-curie", "text-babbage", "text-ada", "code-davinci"]
+    pattern: '\b(?i:[a-z0-9_]*model[a-z0-9_]*)["'']?\s*(?:[:=]|\()\s*["''](?P<model>(?:text|code)-(?:davinci|curie|babbage|ada)-\d{3})["'']'
+    regions: [code, string]
+    claim: { name: "${model}" }
+    confidence: 0.85
+
   # SDK call shape: chat.completions.create / responses.create — mirrors the canonical
   # example in docs/rule-schema.md (uses edge via the special `model` field + params).
   - id: openai/chat-call
