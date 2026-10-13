@@ -60,7 +60,7 @@ overlay](./risks.md) via `gap_if: risk`.
 | Format | Where |
 |--------|-------|
 | CycloneDX | `definitions.standards[]` (the framework + its `requirements[]`) and `declarations`, with AIROM as a first-party `assessor`, one `claim` + `attestation.map[]` entry per control, with a graded `conformance.score` (omitted for manual). Evidence points at the component `bom-ref`s. |
-| Compliance report (`-o compliance`) | A human-readable Markdown report: per framework a summary line (`N controls: X met, Y gap, Z manual`) and a table of every control with its state and evidence. |
+| Compliance report (`-o compliance`) | A human-readable Markdown report: per framework a summary line (`N controls: X met, Y gap, Z manual`) and a table of every control with its state and evidence. **It is Markdown whatever the file is called** — `-o compliance=report.json` writes Markdown into a `.json`, and warns that it did. For the mapping in machine-readable form use native JSON, below. |
 | Native JSON / YAML | `inventory.compliance[]` holding `{framework, name, version, controls[]}`, each control `{id, title, state, score, rationale, evidence[], counterEvidence[]}`. |
 
 ```bash

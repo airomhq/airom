@@ -67,6 +67,14 @@ func Run(ctx context.Context, cfg *Config) error {
 	if err := cfg.Validate(); err != nil {
 		return &UsageError{Err: err}
 	}
+	// Said before the scan runs, not after: the point is to catch the mistake
+	// while the command is still on screen, rather than when a pipeline fails
+	// to parse the file days later.
+	for _, spec := range cfg.Outputs {
+		if w := OutputExtensionWarning(spec); w != "" {
+			slog.Warn(w)
+		}
+	}
 
 	stop, err := metrics.Bootstrap(metrics.Options{
 		PProfAddr: cfg.PProfAddr,

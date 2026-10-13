@@ -181,3 +181,50 @@ func TestEveryFormatHasAWriter(t *testing.T) {
 		}
 	}
 }
+
+// TestOutputExtensionWarning: `-o compliance=report.json` wrote Markdown into a
+// .json and said nothing, so a pipeline that json.load()s the file failed far
+// from the cause. The check is general rather than compliance-specific —
+// `-o table=out.json` is the same mistake — and it warns rather than errors,
+// because the combination is legal and someone may mean it.
+func TestOutputExtensionWarning(t *testing.T) {
+	for _, tc := range []struct {
+		format OutputFormat
+		path   string
+		warn   bool
+		note   string
+	}{
+		{FormatCompliance, "report.json", true, "the reported bug: Markdown in a .json"},
+		{FormatTable, "out.json", true, "same mistake, different format"},
+		{FormatJSON, "report.md", true, "JSON in a .md"},
+		{FormatYAML, "out.json", true, "YAML in a .json"},
+
+		{FormatCycloneDX, "bom.json", false, "CycloneDX is JSON"},
+		{FormatSPDX, "bom.spdx.json", false, "SPDX is JSON"},
+		{FormatVEX, "vex.json", false, "OpenVEX is JSON"},
+		{FormatSARIF, "scan.sarif", false, "exact match"},
+		{FormatSARIF, "scan.json", false, "SARIF is JSON: imprecise, not wrong"},
+		{FormatYAML, "out.yml", false, ".yml is YAML too"},
+		{FormatCompliance, "report.md", false, "exact match"},
+		{FormatTable, "out.txt", false, "exact match"},
+		{FormatJSON, "out.dat", false, "an unknown extension says nothing"},
+		{FormatJSON, "noextension", false, "no extension says nothing"},
+		{FormatJSON, "", false, "stdout has no path to contradict"},
+	} {
+		got := OutputExtensionWarning(OutputSpec{Format: tc.format, Path: tc.path})
+		if (got != "") != tc.warn {
+			t.Errorf("-o %s=%s: warned=%v, want %v (%s)\n  %s",
+				tc.format, tc.path, got != "", tc.warn, tc.note, got)
+		}
+	}
+}
+
+// TestOutputExtensionWarningNamesTheWayOut: a warning that only says something
+// is wrong costs the reader a doc lookup. The compliance case has an answer —
+// the mapping is already in native JSON — so it says so.
+func TestOutputExtensionWarningNamesTheWayOut(t *testing.T) {
+	got := OutputExtensionWarning(OutputSpec{Format: FormatCompliance, Path: "r.json"})
+	if !strings.Contains(got, "-o json") {
+		t.Errorf("compliance/.json warning does not point at the JSON that carries the mapping: %q", got)
+	}
+}

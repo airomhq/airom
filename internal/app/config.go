@@ -56,6 +56,77 @@ func Formats() []string {
 	return fs
 }
 
+// contentKind is the shape a format's bytes actually have, used to tell a
+// requested format apart from the extension someone wrote next to it.
+type contentKind string
+
+const (
+	kindJSON     contentKind = "JSON"
+	kindYAML     contentKind = "YAML"
+	kindSARIF    contentKind = "SARIF JSON"
+	kindMarkdown contentKind = "Markdown"
+	kindText     contentKind = "plain text"
+)
+
+// formatContent says what each writer emits. SARIF is JSON too, but it has its
+// own extension, so it is tracked separately rather than folded into kindJSON.
+var formatContent = map[OutputFormat]contentKind{
+	FormatJSON:       kindJSON,
+	FormatCycloneDX:  kindJSON,
+	FormatSPDX:       kindJSON,
+	FormatVEX:        kindJSON,
+	FormatSARIF:      kindSARIF,
+	FormatYAML:       kindYAML,
+	FormatCompliance: kindMarkdown,
+	FormatTable:      kindText,
+}
+
+// extContent maps the extensions people actually type to the content they
+// imply. An extension absent here says nothing — `-o json=out.dat` is a
+// deliberate choice, not a mistake worth a warning.
+var extContent = map[string]contentKind{
+	".json":  kindJSON,
+	".sarif": kindSARIF,
+	".yaml":  kindYAML,
+	".yml":   kindYAML,
+	".md":    kindMarkdown,
+	".txt":   kindText,
+}
+
+// OutputExtensionWarning reports a path whose extension contradicts the format
+// writing to it, or "" when there is nothing to say.
+//
+// This exists because the mismatch is silent and the result is a file that
+// lies about itself: `-o compliance=report.json` produced Markdown in a .json,
+// and a pipeline that json.load()s it fails far from the cause. A warning
+// rather than an error, because the combination is legal and someone may mean
+// it; and general rather than compliance-specific, because `-o table=out.json`
+// is the same mistake.
+func OutputExtensionWarning(spec OutputSpec) string {
+	if spec.Path == "" {
+		return ""
+	}
+	want, ok := formatContent[spec.Format]
+	if !ok {
+		return ""
+	}
+	got, ok := extContent[strings.ToLower(filepath.Ext(spec.Path))]
+	if !ok || got == want {
+		return ""
+	}
+	// SARIF is JSON, so a .json path for -o sarif is imprecise but not wrong.
+	if want == kindSARIF && got == kindJSON {
+		return ""
+	}
+	hint := ""
+	if want == kindMarkdown && got == kindJSON {
+		hint = "; the compliance mapping is already in -o json, under `compliance`"
+	}
+	return fmt.Sprintf("-o %s=%s writes %s, but the .%s extension says %s%s",
+		spec.Format, spec.Path, want,
+		strings.TrimPrefix(strings.ToLower(filepath.Ext(spec.Path)), "."), got, hint)
+}
+
 // ComplianceFrameworks lists the embedded compliance framework ids, sorted —
 // for the --compliance flag usage string and error messages.
 func ComplianceFrameworks() []string { return compliance.IDs() }
