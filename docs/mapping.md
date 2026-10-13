@@ -104,7 +104,7 @@ Conventions used throughout:
 | `Props` (overflow `[]KV`) | `properties[]` appended verbatim; every name must be `airom:`-namespaced and registered in §6.5 (assembler-validated) | — *(lossy)* | — | `props[]` |
 | `Attestations` (`[]AttestationRef`; recorded, not verified; v2 verifies, §16.2) | `externalReferences[]` `{type: "attestation", url}` | — (v2, alongside verification) | — | `attestations[]` |
 
-### 3.3 `ModelFacet` (kinds `hosted-llm`, `local-model-file`, `embedding-model`)
+### 3.3 `ModelFacet` (kinds `hosted-llm`, `hub-model`, `local-model-file`, `embedding-model`)
 
 | Internal (§5) | CycloneDX 1.6 | SPDX 3.0.1 (v2) | SARIF 2.1.0 | Native JSON |
 |---|---|---|---|---|
@@ -307,6 +307,7 @@ rule (detector) reported the occurrence and is carried verbatim in
 | `ComponentKind` | CDX `component.type` | CDX `modelCard` | CDX `data[].type` | SPDX 3.0.1 class (v2) | SPDX `software_primaryPurpose` |
 |---|---|---|---|---|---|
 | `hosted-llm` | `machine-learning-model` | yes (rule §3.3) | — | `ai_AIPackage` | `model` |
+| `hub-model` | `machine-learning-model` | yes (rule §3.3) | — | `ai_AIPackage` | `model` |
 | `local-model-file` | `machine-learning-model` | yes | — | `ai_AIPackage` | `model` |
 | `embedding-model` | `machine-learning-model` | yes | — | `ai_AIPackage` | `model` |
 | `framework` | `framework` | never | — | `software_Package` | `framework` |
@@ -392,6 +393,7 @@ Spec-defined purl types only. purl is an *output* of identity, never its root.
 |---|---|
 | `hosted-llm`, hosted `embedding-model` | **NONE, deliberately.** Hosted API models get no purl; identity travels as `bom-ref` + `airom:model.provider` + `airom:model.id`. Minting `pkg:generic/openai/gpt-4.1` would misuse the spec and pollute purl-keyed consumers (Dependency-Track). Revisit when purl standardizes an AI type |
 | HF-attributable model or dataset | `pkg:huggingface/<org>/<name>@<commit-revision>`. Namespace/name lowercased, version = commit hash |
+| `hub-model` | **NONE today.** The purl above needs a commit revision to be an identity, and a repo id in source names a moving reference, not a pinned one — AIROM does not resolve the hub to find out. A purl with no version would assert pinning that the evidence does not support |
 | Bare local weights file | `pkg:generic/<name>?checksum=sha256:<hex>` (content-hash identity, §9.1) |
 | MLflow-registry model | `pkg:mlflow/...` |
 | OCI-packaged artifact | `pkg:oci/...` |

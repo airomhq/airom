@@ -385,7 +385,7 @@ func (b *builder) packages() ([]any, []string) {
 // classOf maps a kind to its SPDX element class and primary purpose (§4).
 func classOf(k airom.ComponentKind) (class, purpose string) {
 	switch k {
-	case airom.KindHostedLLM, airom.KindLocalModelFile, airom.KindEmbeddingModel:
+	case airom.KindHostedLLM, airom.KindLocalModelFile, airom.KindEmbeddingModel, airom.KindHubModel:
 		return "ai_AIPackage", "model"
 	case airom.KindDataset:
 		return "dataset_DatasetPackage", "data"

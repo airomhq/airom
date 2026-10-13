@@ -32,14 +32,14 @@ controls:
       An AIBOM documenting the models, embeddings, and frameworks the system uses
       is direct evidence that the AI methods in use are inventoried and documented.
     ref: "https://airc.nist.gov/"
-    evidence_of: "hosted-llm | local-model-file | embedding-model | framework | rag-pipeline"
+    evidence_of: "hosted-llm | hub-model | local-model-file | embedding-model | framework | rag-pipeline"
   - id: MAP-4.1
     title: "Approaches for mapping third-party AI technology risks are in place"
     text: >-
       Third-party models, SDKs, and libraries discovered with provenance evidence
       demonstrate that externally-sourced AI components are being inventoried.
     ref: "https://airc.nist.gov/"
-    evidence_of: "framework | library | hosted-llm | embedding-model"
+    evidence_of: "framework | library | hosted-llm | hub-model | embedding-model"
   - id: MAP-1.1
     title: "Intended purpose, context of use, and norms/expectations are documented"
     ref: "https://airc.nist.gov/"

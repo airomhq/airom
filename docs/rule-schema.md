@@ -65,7 +65,7 @@ Format `<pack>/<slug>`, e.g. `openai/model-literal`. Constraints:
 One of the rule-expressible component kinds:
 
 ```
-hosted-llm · embedding-model · framework · library · vector-db ·
+hosted-llm · hub-model · embedding-model · framework · library · vector-db ·
 prompt · dataset · ai-config · infra · service
 ```
 

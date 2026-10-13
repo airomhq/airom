@@ -117,7 +117,7 @@ func ConfidenceNumber(c airom.Confidence) float64 {
 // modelCard.
 func ModelKind(k airom.ComponentKind) bool {
 	switch k {
-	case airom.KindHostedLLM, airom.KindLocalModelFile, airom.KindEmbeddingModel:
+	case airom.KindHostedLLM, airom.KindLocalModelFile, airom.KindEmbeddingModel, airom.KindHubModel:
 		return true
 	default:
 		return false

@@ -5,7 +5,7 @@ rules:
   # AutoModel*.from_pretrained("org/name") / AutoTokenizer.from_pretrained(...) etc.
   # Capture the "org/name" repo id (the slash disambiguates from bare local paths).
   - id: huggingface/from-pretrained
-    kind: hosted-llm
+    kind: hub-model
     provider: huggingface
     languages: [python, javascript, typescript, go, java, rust, csharp, kotlin]
     keywords: ["from_pretrained"]
@@ -28,7 +28,7 @@ rules:
   # Confidence is 0.70 against 0.85: an org-qualified id names its publisher and
   # a bare one does not, and a local folder named `my_model` would land here.
   - id: huggingface/from-pretrained-bare
-    kind: hosted-llm
+    kind: hub-model
     provider: huggingface
     languages: [python, javascript, typescript, go, java, rust, csharp, kotlin]
     keywords: ["from_pretrained"]
@@ -53,7 +53,7 @@ rules:
   # floor. The task argument says what it does; `model=` says WHICH, and that is
   # the component.
   - id: huggingface/pipeline-model
-    kind: hosted-llm
+    kind: hub-model
     provider: huggingface
     languages: [python, javascript, typescript, go, java, rust, csharp, kotlin]
     keywords: ["pipeline("]
@@ -67,7 +67,7 @@ rules:
   # from_pretrained — it just arrives through a different door, and neither
   # rule above watched that door.
   - id: huggingface/hub-download
-    kind: hosted-llm
+    kind: hub-model
     provider: huggingface
     languages: [python, javascript, typescript, go, java, rust, csharp, kotlin]
     keywords: ["hf_hub_download", "snapshot_download"]
@@ -88,7 +88,7 @@ rules:
   # .safetensors or .gguf is a model file whatever namespace it sits in, and a
   # dataset's .parquet or .json never matches.
   - id: huggingface/hub-url
-    kind: hosted-llm
+    kind: hub-model
     provider: huggingface
     languages: [python, javascript, typescript, go, java, rust, csharp, kotlin]
     keywords: ["huggingface.co/"]

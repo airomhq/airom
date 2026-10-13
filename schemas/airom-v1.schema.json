@@ -212,6 +212,7 @@
       "enum": [
         "hosted-llm",
         "local-model-file",
+        "hub-model",
         "embedding-model",
         "framework",
         "library",

@@ -285,7 +285,7 @@ func (b *builder) component(c *airom.Component) cyclonedx.Component {
 // exact kind always survives in the airom:kind property.
 func cdxType(k airom.ComponentKind) cyclonedx.ComponentType {
 	switch k {
-	case airom.KindHostedLLM, airom.KindLocalModelFile, airom.KindEmbeddingModel:
+	case airom.KindHostedLLM, airom.KindLocalModelFile, airom.KindEmbeddingModel, airom.KindHubModel:
 		return cyclonedx.ComponentTypeMachineLearningModel
 	case airom.KindFramework:
 		return cyclonedx.ComponentTypeFramework

@@ -23,13 +23,20 @@ type ID string
 // things with different facets and different identity rules.
 type ComponentKind string
 
-// The thirteen component kinds.
+// The fourteen component kinds.
 const (
 	KindHostedLLM      ComponentKind = "hosted-llm"       // API model ref: gpt-4.1, claude-*
 	KindLocalModelFile ComponentKind = "local-model-file" // weights on disk / in image
-	KindEmbeddingModel ComponentKind = "embedding-model"  // hosted or local, embedding task
-	KindFramework      ComponentKind = "framework"        // langchain, transformers, vllm…
-	KindLibrary        ComponentKind = "library"          // SDKs: openai, anthropic, google-genai
+	// KindHubModel is a model named by a hub repo id — pulled at build or run
+	// time and executed by the user, not called over someone else's API. It is
+	// neither of its neighbours: hosted-llm means "an API model reference",
+	// which gets the external-dependency and provider-lifetime implications
+	// wrong for weights you run yourself; local-model-file means "these bytes",
+	// identified by content hash, and a repo id is not a file at scan time.
+	KindHubModel       ComponentKind = "hub-model"       // hub repo id, run locally: meta-llama/Llama-2-7b-hf
+	KindEmbeddingModel ComponentKind = "embedding-model" // hosted or local, embedding task
+	KindFramework      ComponentKind = "framework"       // langchain, transformers, vllm…
+	KindLibrary        ComponentKind = "library"         // SDKs: openai, anthropic, google-genai
 	KindVectorDB       ComponentKind = "vector-db"
 	KindPrompt         ComponentKind = "prompt"
 	KindDataset        ComponentKind = "dataset"
@@ -48,7 +55,7 @@ const (
 // count.
 func Kinds() []ComponentKind {
 	return []ComponentKind{
-		KindHostedLLM, KindLocalModelFile, KindEmbeddingModel, KindFramework,
+		KindHostedLLM, KindLocalModelFile, KindHubModel, KindEmbeddingModel, KindFramework,
 		KindLibrary, KindVectorDB, KindPrompt, KindDataset, KindAIConfig,
 		KindInfra, KindService, KindRAGPipeline, KindApplication,
 	}

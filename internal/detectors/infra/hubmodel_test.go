@@ -68,8 +68,8 @@ func TestDockerfileHubWeightsURL(t *testing.T) {
 			for _, f := range got {
 				if f.Claim.Provider == "huggingface" {
 					names = append(names, f.Claim.Name)
-					if f.Claim.Kind != airom.KindHostedLLM {
-						t.Errorf("kind = %q, want %q", f.Claim.Kind, airom.KindHostedLLM)
+					if f.Claim.Kind != airom.KindHubModel {
+						t.Errorf("kind = %q, want %q", f.Claim.Kind, airom.KindHubModel)
 					}
 				}
 			}

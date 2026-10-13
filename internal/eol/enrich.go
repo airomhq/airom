@@ -58,6 +58,11 @@ func Enrich(inv *airom.Inventory, cat *Catalog, on airom.Date) int {
 
 // eligible reports whether a component kind is provider-hosted, i.e. whether a
 // vendor retirement announcement can break it.
+// hub-model is deliberately NOT eligible. The lifecycle claim is a provider's
+// announced retirement schedule, and a hub publishes none: meta-llama/Llama-2-7b-hf
+// is not withdrawn on a calendar the way gpt-4 is. Treating it as eligible would
+// invite a catalog of guessed dates, which is the one thing this overlay refuses
+// to do — "unknown" is the absence of a statement, not a quiet "supported".
 func eligible(k airom.ComponentKind) bool {
 	return k == airom.KindHostedLLM || k == airom.KindEmbeddingModel
 }

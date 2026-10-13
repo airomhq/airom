@@ -86,6 +86,7 @@ type CaptureParams struct {
 // and the assembler.
 var ruleExpressibleKinds = map[string]airom.ComponentKind{
 	"hosted-llm":      airom.KindHostedLLM,
+	"hub-model":       airom.KindHubModel,
 	"embedding-model": airom.KindEmbeddingModel,
 	"framework":       airom.KindFramework,
 	"library":         airom.KindLibrary,

@@ -54,7 +54,7 @@ func hubModelURLs(line string) []string {
 func hubModelFinding(id string, line int) detect.Finding {
 	return detect.Finding{
 		Claim: detect.ComponentClaim{
-			Kind:     airom.KindHostedLLM,
+			Kind:     airom.KindHubModel,
 			Name:     id,
 			Provider: "huggingface",
 		},

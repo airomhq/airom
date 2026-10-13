@@ -145,10 +145,11 @@ class _OpenStrEnum(str, enum.Enum):
 
 
 class ComponentKind(_OpenStrEnum):
-    """The thirteen component kinds."""
+    """The fourteen component kinds."""
 
     HOSTED_LLM = "hosted-llm"
     LOCAL_MODEL_FILE = "local-model-file"
+    HUB_MODEL = "hub-model"
     EMBEDDING_MODEL = "embedding-model"
     FRAMEWORK = "framework"
     LIBRARY = "library"

@@ -189,3 +189,44 @@ func TestTestOnlyComponentsAreNotComplianceEvidence(t *testing.T) {
 		t.Error("--include-tests must let test-scoped components back into the mapping")
 	}
 }
+
+// TestHubModelSuppliesModelEvidence: a model pulled from a hub by repo id is a
+// model for inventory purposes. When hub-model was split out of hosted-llm, the
+// two NIST controls keyed on model kinds would have silently stopped counting
+// it — the component is still in the AIBOM, so nothing looks broken, but
+// MAP-2.1 ("the AI methods in use are inventoried") loses the evidence that
+// made it met, and MAP-4.1 loses it for a component that is third-party by
+// definition. A compliance claim that quietly weakens is the worst kind.
+func TestHubModelSuppliesModelEvidence(t *testing.T) {
+	in := inv()
+	in.Components = append(in.Components, airom.Component{
+		ID: "airom:4444444444444444", Kind: airom.KindHubModel,
+		Name: "meta-llama/llama-2-7b-hf",
+	})
+
+	results, err := Evaluate(in, []string{"nist-ai-rmf"}, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for _, id := range []string{"MAP-2.1", "MAP-4.1"} {
+		var got *airom.ControlOutcome
+		for i := range results[0].Controls {
+			if results[0].Controls[i].ID == id {
+				got = &results[0].Controls[i]
+			}
+		}
+		if got == nil {
+			t.Fatalf("%s missing from the spec", id)
+		}
+		found := false
+		for _, e := range got.Evidence {
+			if e == "airom:4444444444444444" {
+				found = true
+			}
+		}
+		if !found {
+			t.Errorf("%s: the hub-model is not counted as evidence (evidence: %v)", id, got.Evidence)
+		}
+	}
+}

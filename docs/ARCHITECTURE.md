@@ -226,6 +226,7 @@ type ComponentKind string
 
 const (
     KindHostedLLM      ComponentKind = "hosted-llm"       // API model ref: gpt-4.1, claude-*
+    KindHubModel       ComponentKind = "hub-model"          // hub repo id, run locally
     KindLocalModelFile ComponentKind = "local-model-file" // weights on disk/in image
     KindEmbeddingModel ComponentKind = "embedding-model"  // hosted or local, embedding task
     KindFramework      ComponentKind = "framework"        // langchain, transformers, vllm…

@@ -18,7 +18,7 @@ carrying the `file:line` it was seen at.
 | | |
 |---|---|
 | **Who it's for** | Developers who need to know what AI is in their stack, security engineers who have to evaluate it, and platform teams standardising AI asset inventory across repositories |
-| **What it discovers** | 8 AI asset categories, represented by 13 component kinds — [see the mapping](#the-8-categories-and-13-component-kinds) |
+| **What it discovers** | 8 AI asset categories, represented by 14 component kinds — [see the mapping](#the-8-categories-and-14-component-kinds) |
 | **How you run it** | One static binary. `pip install airom && airom scan .` |
 | **What you get** | CycloneDX, SPDX, SARIF, OpenVEX, native JSON, YAML, a terminal table, and a compliance view |
 
@@ -157,16 +157,16 @@ Full detail: **[evidence model](https://docs.airom.dev/concepts/evidence)** ·
 
 ## What AIROM discovers
 
-### The 8 categories and 13 component kinds
+### The 8 categories and 14 component kinds
 
 AIROM organizes its detections into **8 high-level AI asset categories, represented
-by 13 component kinds**. The categories are how the inventory is described; the
+by 14 component kinds**. The categories are how the inventory is described; the
 kinds are what the tool emits. Every component carries exactly one kind, in the
 `kind` field of native JSON and the `airom:kind` property of CycloneDX.
 
 | High-level category | Component kinds |
 |---|---|
-| **Models** | `hosted-llm`, `local-model-file` |
+| **Models** | `hosted-llm`, `hub-model`, `local-model-file` |
 | **Datasets** | `dataset` |
 | **Prompts** | `prompt` |
 | **Embeddings** | `embedding-model` |
@@ -175,7 +175,7 @@ kinds are what the tool emits. Every component carries exactly one kind, in the
 | **Frameworks & SDKs** | `framework`, `library` |
 | **Infrastructure** | `infra`, `service`, `ai-config` |
 
-The thirteenth kind, `application`, is the scan root itself rather than a discovered
+The fourteenth kind, `application`, is the scan root itself rather than a discovered
 AI asset: it is always present, anchors the relationship graph, and belongs to no
 category. Definitions of each kind, with examples, are in
 **[what an AIBOM is](https://docs.airom.dev/concepts/aibom#the-kinds-in-full)**.

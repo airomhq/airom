@@ -770,3 +770,52 @@ func TestBundleSkipsNonRulePackDirs(t *testing.T) {
 		t.Errorf("got %d rules, want 2 (alpha/one + gamma/one)", len(rs.Rules))
 	}
 }
+
+// TestHubModelsAreNotClaimedAsHostedAPIs: a model named by a hub repo id is
+// pulled and run by the user, so hosted-llm is a wrong claim about it — it
+// carries the external-dependency and provider-lifetime implications of an API
+// model that nobody operates on your behalf. Every detection path for a hub id
+// must say hub-model, and they must agree, because they fold into one
+// component: if from_pretrained and hub_download disagreed on kind the result
+// would depend on which line the scanner reached first. (Issue #36.)
+func TestHubModelsAreNotClaimedAsHostedAPIs(t *testing.T) {
+	rs, err := Load(rules.FS(), nil, "", nil, nil)
+	if err != nil {
+		t.Fatalf("Load embedded packs: %v", err)
+	}
+	m, err := Compile(rs)
+	if err != nil {
+		t.Fatalf("Compile: %v", err)
+	}
+
+	src := `from transformers import AutoModelForSequenceClassification, pipeline
+from huggingface_hub import hf_hub_download, snapshot_download
+
+clf = AutoModelForSequenceClassification.from_pretrained("acme-ai/claims-classifier-v4")
+bare = AutoModelForSequenceClassification.from_pretrained("bert-base-uncased")
+ner = pipeline("ner", model="dslim/bert-base-NER")
+w = hf_hub_download(repo_id="TheBloke/Mistral-7B-Instruct-v0.2-GGUF", filename="m.gguf")
+s = snapshot_download(repo_id="meta-llama/Llama-2-7b-hf")
+URL = "https://huggingface.co/gpt2/resolve/main/model.safetensors"
+`
+	kinds := map[string]airom.ComponentKind{}
+	for _, f := range detectOn(t, m, "hub.py", src) {
+		if f.Claim.Provider == "huggingface" && f.Claim.Kind != airom.KindLibrary {
+			kinds[f.Claim.Name] = f.Claim.Kind
+		}
+	}
+
+	want := []string{
+		"acme-ai/claims-classifier-v4", "bert-base-uncased", "dslim/bert-base-NER",
+		"TheBloke/Mistral-7B-Instruct-v0.2-GGUF", "meta-llama/Llama-2-7b-hf", "gpt2",
+	}
+	for _, name := range want {
+		switch k, ok := kinds[name]; {
+		case !ok:
+			t.Errorf("%q was not detected at all", name)
+		case k != airom.KindHubModel:
+			t.Errorf("%q claimed as %q, want %q — a hub id is not an API model",
+				name, k, airom.KindHubModel)
+		}
+	}
+}
