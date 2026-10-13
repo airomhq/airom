@@ -14,6 +14,29 @@ rules:
     claim: { name: "${model}" }
     confidence: 0.85
 
+  # Single-segment hub ids — bert-base-uncased, gpt2, t5-small. These predate
+  # the org/name convention and are still everywhere, and the slash-requiring
+  # rule above was built to exclude them: a bare string is not self-evidently a
+  # model id, so matching one anywhere would be guesswork.
+  #
+  # Inside from_pretrained it is not guesswork. The argument in that position is
+  # a model id or a path by definition, which is why this is scoped to the call
+  # rather than to the string. A local directory passed there
+  # ("./checkpoints/run7") still does not match: the character class excludes
+  # the leading slash forms, so the pattern fails rather than inventing a hub id.
+  #
+  # Confidence is 0.70 against 0.85: an org-qualified id names its publisher and
+  # a bare one does not, and a local folder named `my_model` would land here.
+  - id: huggingface/from-pretrained-bare
+    kind: hosted-llm
+    provider: huggingface
+    languages: [python, javascript, typescript, go, java, rust, csharp, kotlin]
+    keywords: ["from_pretrained"]
+    pattern: '\.from_pretrained\s*\(\s*["''](?P<model>[a-zA-Z][\w.\-]*)["'']'
+    regions: [code, string]
+    claim: { name: "${model}" }
+    confidence: 0.70
+
   # transformers pipeline(...) — lowercase call distinguishes it from sklearn Pipeline().
   - id: huggingface/pipeline
     kind: library
@@ -24,3 +47,52 @@ rules:
     regions: [code, string]
     claim: { name: "transformers" }
     confidence: 0.6
+
+  # pipeline(task, model="org/name") — the rule above credits transformers and
+  # stopped there, so the model the pipeline actually runs was dropped on the
+  # floor. The task argument says what it does; `model=` says WHICH, and that is
+  # the component.
+  - id: huggingface/pipeline-model
+    kind: hosted-llm
+    provider: huggingface
+    languages: [python, javascript, typescript, go, java, rust, csharp, kotlin]
+    keywords: ["pipeline("]
+    pattern: '\bpipeline\s*\([^)]*?\bmodel\s*=\s*["''](?P<model>[a-zA-Z][\w.\-]*(?:/[\w.\-]+)?)["'']'
+    regions: [code, string]
+    claim: { name: "${model}" }
+    confidence: 0.85
+
+  # huggingface_hub helpers. A model pulled with hf_hub_download or
+  # snapshot_download is as present in the system as one loaded by
+  # from_pretrained — it just arrives through a different door, and neither
+  # rule above watched that door.
+  - id: huggingface/hub-download
+    kind: hosted-llm
+    provider: huggingface
+    languages: [python, javascript, typescript, go, java, rust, csharp, kotlin]
+    keywords: ["hf_hub_download", "snapshot_download"]
+    pattern: '\b(?:hf_hub_download|snapshot_download)\s*\([^)]*?\brepo_id\s*=\s*["''](?P<model>[a-zA-Z][\w.\-]*(?:/[\w.\-]+)?)["'']'
+    regions: [code, string]
+    claim: { name: "${model}" }
+    confidence: 0.85
+
+  # A Hub URL that addresses WEIGHTS names a model. The repo id may be one
+  # segment (bert-base-uncased) or two (meta-llama/Llama-2-7b-hf), so the path
+  # shape alone cannot say what kind of repo it is: huggingface.co/datasets/…
+  # and /spaces/… have exactly the same shape, and claiming a dataset as a
+  # model would be worse than missing it.
+  #
+  # RE2 has no negative lookahead and the rule schema has no exclusion field,
+  # so the namespace cannot be subtracted. The weights EXTENSION is what
+  # separates them instead, and it is the better signal anyway: a URL ending in
+  # .safetensors or .gguf is a model file whatever namespace it sits in, and a
+  # dataset's .parquet or .json never matches.
+  - id: huggingface/hub-url
+    kind: hosted-llm
+    provider: huggingface
+    languages: [python, javascript, typescript, go, java, rust, csharp, kotlin]
+    keywords: ["huggingface.co/"]
+    pattern: 'https?://(?:www\.)?huggingface\.co/(?P<model>[\w.\-]+(?:/[\w.\-]+)?)/resolve/[\w.\-/]+\.(?:safetensors|gguf|bin|onnx|pt|pth|h5|tflite|msgpack)'
+    regions: [code, string]
+    claim: { name: "${model}" }
+    confidence: 0.80
