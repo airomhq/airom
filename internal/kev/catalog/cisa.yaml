@@ -11,10 +11,10 @@
 # cadence is part of the claim. EnrichmentStats.CVE.KEVCatalog records which
 # catalog actually answered.
 source: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
-catalogVersion: "2026.09.30"
-released: 2026-09-30
-generated: 2026-10-01
-count: 1730
+catalogVersion: "2026.12.07"
+released: 2026-12-07
+generated: 2026-12-08
+count: 1815
 vulnerabilities:
   - id: CVE-2002-0367
     added: 2022-03-03
@@ -601,6 +601,9 @@ vulnerabilities:
   - id: CVE-2015-3246
     added: 2026-08-26
     due: 2026-09-09
+  - id: CVE-2015-3306
+    added: 2026-10-08
+    due: 2026-10-11
   - id: CVE-2015-4068
     added: 2022-03-25
     due: 2022-04-15
@@ -628,6 +631,9 @@ vulnerabilities:
   - id: CVE-2015-5317
     added: 2023-05-12
     due: 2023-06-02
+  - id: CVE-2015-5477
+    added: 2026-10-08
+    due: 2026-10-11
   - id: CVE-2015-6175
     added: 2022-05-25
     due: 2022-06-15
@@ -713,6 +719,9 @@ vulnerabilities:
   - id: CVE-2016-2388
     added: 2022-06-09
     due: 2022-06-30
+  - id: CVE-2016-3081
+    added: 2026-10-08
+    due: 2026-10-11
   - id: CVE-2016-3088
     added: 2022-02-10
     due: 2022-08-10
@@ -2703,6 +2712,9 @@ vulnerabilities:
   - id: CVE-2021-31979
     added: 2021-11-03
     due: 2021-11-17
+  - id: CVE-2021-3199
+    added: 2026-10-08
+    due: 2026-10-11
   - id: CVE-2021-32030
     added: 2025-06-02
     due: 2025-06-23
@@ -2990,7 +3002,7 @@ vulnerabilities:
     due: 2022-05-16
   - id: CVE-2022-0995
     added: 2026-08-26
-    due: 2026-09-09
+    due: 2026-08-29
   - id: CVE-2022-1040
     added: 2022-03-31
     due: 2022-04-21
@@ -3487,6 +3499,9 @@ vulnerabilities:
     added: 2024-01-24
     due: 2024-02-14
     ransomware: true
+  - id: CVE-2023-22894
+    added: 2026-10-08
+    due: 2026-10-11
   - id: CVE-2023-22952
     added: 2023-02-02
     due: 2023-02-23
@@ -3523,6 +3538,12 @@ vulnerabilities:
   - id: CVE-2023-25717
     added: 2023-05-12
     due: 2023-06-02
+  - id: CVE-2023-25914
+    added: 2026-11-25
+    due: 2026-11-28
+  - id: CVE-2023-25915
+    added: 2026-11-25
+    due: 2026-11-28
   - id: CVE-2023-26083
     added: 2023-04-07
     due: 2023-04-28
@@ -3945,6 +3966,10 @@ vulnerabilities:
   - id: CVE-2024-0769
     added: 2025-06-25
     due: 2025-07-16
+  - id: CVE-2024-10441
+    added: 2026-11-18
+    due: 2026-11-21
+    ransomware: true
   - id: CVE-2024-1086
     added: 2024-05-30
     due: 2024-06-20
@@ -4089,6 +4114,9 @@ vulnerabilities:
   - id: CVE-2024-27443
     added: 2025-05-19
     due: 2025-06-09
+  - id: CVE-2024-27834
+    added: 2026-11-04
+    due: 2026-11-18
   - id: CVE-2024-28986
     added: 2024-08-15
     due: 2024-09-05
@@ -4806,9 +4834,15 @@ vulnerabilities:
   - id: CVE-2025-41244
     added: 2025-10-30
     due: 2025-11-20
+  - id: CVE-2025-41450
+    added: 2026-11-25
+    due: 2026-12-09
   - id: CVE-2025-42599
     added: 2025-04-28
     due: 2025-05-19
+  - id: CVE-2025-42884
+    added: 2026-11-20
+    due: 2026-11-23
   - id: CVE-2025-42999
     added: 2025-05-15
     due: 2025-06-05
@@ -4964,6 +4998,9 @@ vulnerabilities:
     added: 2026-04-13
     due: 2026-04-27
     ransomware: true
+  - id: CVE-2025-61624
+    added: 2026-10-16
+    due: 2026-10-19
   - id: CVE-2025-61757
     added: 2025-11-21
     due: 2025-12-12
@@ -5061,15 +5098,117 @@ vulnerabilities:
   - id: CVE-2026-0300
     added: 2026-05-06
     due: 2026-05-09
+  - id: CVE-2026-0322
+    added: 2026-10-14
+    due: 2026-10-17
   - id: CVE-2026-0770
     added: 2026-07-21
     due: 2026-07-24
+  - id: CVE-2026-102489
+    added: 2026-10-02
+    due: 2026-10-05
+  - id: CVE-2026-102490
+    added: 2026-10-02
+    due: 2026-10-05
+  - id: CVE-2026-102764
+    added: 2026-10-16
+    due: 2026-10-19
+  - id: CVE-2026-102895
+    added: 2026-11-09
+    due: 2026-11-12
+  - id: CVE-2026-103406
+    added: 2026-11-25
+    due: 2026-11-28
+  - id: CVE-2026-104286
+    added: 2026-10-01
+    due: 2026-10-04
+  - id: CVE-2026-104935
+    added: 2026-10-13
+    due: 2026-10-16
+  - id: CVE-2026-105133
+    added: 2026-10-14
+    due: 2026-10-17
+  - id: CVE-2026-105134
+    added: 2026-10-14
+    due: 2026-10-17
   - id: CVE-2026-10520
     added: 2026-06-11
     due: 2026-06-14
+  - id: CVE-2026-106931
+    added: 2026-10-20
+    due: 2026-10-23
+  - id: CVE-2026-109618
+    added: 2026-10-26
+    due: 2026-10-29
+  - id: CVE-2026-109619
+    added: 2026-10-26
+    due: 2026-10-29
+  - id: CVE-2026-110447
+    added: 2026-10-23
+    due: 2026-10-26
+  - id: CVE-2026-110936
+    added: 2026-10-20
+    due: 2026-11-03
+  - id: CVE-2026-111357
+    added: 2026-10-30
+    due: 2026-11-02
+  - id: CVE-2026-111497
+    added: 2026-10-27
+    due: 2026-11-10
+  - id: CVE-2026-111560
+    added: 2026-11-10
+    due: 2026-11-13
+  - id: CVE-2026-111793
+    added: 2026-11-10
+    due: 2026-11-24
+  - id: CVE-2026-114625
+    added: 2026-10-23
+    due: 2026-10-26
+  - id: CVE-2026-114713
+    added: 2026-11-13
+    due: 2026-11-16
+  - id: CVE-2026-115731
+    added: 2026-11-17
+    due: 2026-12-01
   - id: CVE-2026-11645
     added: 2026-06-09
     due: 2026-06-23
+  - id: CVE-2026-116606
+    added: 2026-11-10
+    due: 2026-11-13
+  - id: CVE-2026-116779
+    added: 2026-11-09
+    due: 2026-11-12
+  - id: CVE-2026-118527
+    added: 2026-10-30
+    due: 2026-11-13
+  - id: CVE-2026-119977
+    added: 2026-11-03
+    due: 2026-11-06
+  - id: CVE-2026-120705
+    added: 2026-11-27
+    due: 2026-11-30
+  - id: CVE-2026-123039
+    added: 2026-11-13
+    due: 2026-11-16
+  - id: CVE-2026-123158
+    added: 2026-11-09
+    due: 2026-11-12
+  - id: CVE-2026-123218
+    added: 2026-11-09
+    due: 2026-11-12
+  - id: CVE-2026-123890
+    added: 2026-11-20
+    due: 2026-11-23
+  - id: CVE-2026-124194
+    added: 2026-11-10
+    due: 2026-11-24
+  - id: CVE-2026-125160
+    added: 2026-11-30
+    due: 2026-12-14
+  - id: CVE-2026-125350
+    added: 2026-11-10
+    due: 2026-11-24
   - id: CVE-2026-12569
     added: 2026-06-25
     due: 2026-06-28
@@ -5077,9 +5216,57 @@ vulnerabilities:
   - id: CVE-2026-1281
     added: 2026-01-29
     due: 2026-02-01
+  - id: CVE-2026-129243
+    added: 2026-11-27
+    due: 2026-11-30
+  - id: CVE-2026-129448
+    added: 2026-11-20
+    due: 2026-11-23
+  - id: CVE-2026-131914
+    added: 2026-11-24
+    due: 2026-11-27
+  - id: CVE-2026-132165
+    added: 2026-11-24
+    due: 2026-11-27
+  - id: CVE-2026-132224
+    added: 2026-11-24
+    due: 2026-11-27
+  - id: CVE-2026-133275
+    added: 2026-11-25
+    due: 2026-11-28
+  - id: CVE-2026-133303
+    added: 2026-11-25
+    due: 2026-11-28
+  - id: CVE-2026-133311
+    added: 2026-11-25
+    due: 2026-12-09
+  - id: CVE-2026-133323
+    added: 2026-11-25
+    due: 2026-11-28
+  - id: CVE-2026-133324
+    added: 2026-11-25
+    due: 2026-11-28
+  - id: CVE-2026-133469
+    added: 2026-11-25
+    due: 2026-11-28
+  - id: CVE-2026-133968
+    added: 2026-11-23
+    due: 2026-11-26
   - id: CVE-2026-1340
     added: 2026-04-08
     due: 2026-04-11
+  - id: CVE-2026-134624
+    added: 2026-11-23
+    due: 2026-11-26
+  - id: CVE-2026-136716
+    added: 2026-11-27
+    due: 2026-11-30
+  - id: CVE-2026-139934
+    added: 2026-12-04
+    due: 2026-12-07
+  - id: CVE-2026-145693
+    added: 2026-12-07
+    due: 2026-12-10
   - id: CVE-2026-15409
     added: 2026-07-14
     due: 2026-07-17
@@ -5110,6 +5297,9 @@ vulnerabilities:
   - id: CVE-2026-19490
     added: 2026-09-09
     due: 2026-09-12
+  - id: CVE-2026-19868
+    added: 2026-11-06
+    due: 2026-11-20
   - id: CVE-2026-20045
     added: 2026-01-21
     due: 2026-02-11
@@ -5151,6 +5341,9 @@ vulnerabilities:
     added: 2026-07-29
     due: 2026-08-01
     ransomware: true
+  - id: CVE-2026-20320
+    added: 2026-11-10
+    due: 2026-11-24
   - id: CVE-2026-20349
     added: 2026-08-11
     due: 2026-08-14
@@ -5187,6 +5380,9 @@ vulnerabilities:
   - id: CVE-2026-21533
     added: 2026-02-10
     due: 2026-03-03
+  - id: CVE-2026-21589
+    added: 2026-10-15
+    due: 2026-10-18
   - id: CVE-2026-21643
     added: 2026-04-13
     due: 2026-04-16
@@ -5293,9 +5489,15 @@ vulnerabilities:
   - id: CVE-2026-39987
     added: 2026-04-23
     due: 2026-05-07
+  - id: CVE-2026-40217
+    added: 2026-11-18
+    due: 2026-12-02
   - id: CVE-2026-41091
     added: 2026-05-20
     due: 2026-06-03
+  - id: CVE-2026-41709
+    added: 2026-10-28
+    due: 2026-11-11
   - id: CVE-2026-41940
     added: 2026-04-30
     due: 2026-05-03
@@ -5329,6 +5531,9 @@ vulnerabilities:
     added: 2026-07-01
     due: 2026-07-04
     ransomware: true
+  - id: CVE-2026-46300
+    added: 2026-10-28
+    due: 2026-10-31
   - id: CVE-2026-46817
     added: 2026-07-15
     due: 2026-07-18
@@ -5342,6 +5547,9 @@ vulnerabilities:
   - id: CVE-2026-48282
     added: 2026-07-07
     due: 2026-07-10
+  - id: CVE-2026-48356
+    added: 2026-10-27
+    due: 2026-11-10
   - id: CVE-2026-48558
     added: 2026-06-29
     due: 2026-07-02
@@ -5419,6 +5627,9 @@ vulnerabilities:
   - id: CVE-2026-60137
     added: 2026-07-21
     due: 2026-08-04
+  - id: CVE-2026-61500
+    added: 2026-11-30
+    due: 2026-12-03
   - id: CVE-2026-63030
     added: 2026-07-21
     due: 2026-07-24
@@ -5474,15 +5685,30 @@ vulnerabilities:
   - id: CVE-2026-75650
     added: 2026-09-08
     due: 2026-09-11
+  - id: CVE-2026-76418
+    added: 2026-10-29
+    due: 2026-11-01
   - id: CVE-2026-76460
     added: 2026-09-16
     due: 2026-09-19
   - id: CVE-2026-76461
     added: 2026-09-14
     due: 2026-09-17
+  - id: CVE-2026-76466
+    added: 2026-11-20
+    due: 2026-11-23
   - id: CVE-2026-76504
     added: 2026-09-30
     due: 2026-10-03
+  - id: CVE-2026-76519
+    added: 2026-10-14
+    due: 2026-10-17
+  - id: CVE-2026-80325
+    added: 2026-12-04
+    due: 2026-12-07
+  - id: CVE-2026-80326
+    added: 2026-12-04
+    due: 2026-12-07
   - id: CVE-2026-8037
     added: 2026-08-07
     due: 2026-08-10
@@ -5533,13 +5759,16 @@ vulnerabilities:
     due: 2026-09-11
   - id: CVE-2026-86950
     added: 2026-09-29
-    due: 2026-10-02
+    due: 2026-10-13
   - id: CVE-2026-87491
     added: 2026-09-09
     due: 2026-09-23
   - id: CVE-2026-87886
     added: 2026-09-16
     due: 2026-09-19
+  - id: CVE-2026-87887
+    added: 2026-12-03
+    due: 2026-12-17
   - id: CVE-2026-87902
     added: 2026-09-25
     due: 2026-09-28
@@ -5549,6 +5778,15 @@ vulnerabilities:
   - id: CVE-2026-88772
     added: 2026-09-27
     due: 2026-09-30
+  - id: CVE-2026-88779
+    added: 2026-10-04
+    due: 2026-10-07
+  - id: CVE-2026-90436
+    added: 2026-11-18
+    due: 2026-11-21
+  - id: CVE-2026-90817
+    added: 2026-11-18
+    due: 2026-11-21
   - id: CVE-2026-9082
     added: 2026-05-22
     due: 2026-05-27
@@ -5567,3 +5805,21 @@ vulnerabilities:
   - id: CVE-2026-9586
     added: 2026-09-02
     due: 2026-09-05
+  - id: CVE-2026-96652
+    added: 2026-10-20
+    due: 2026-11-03
+  - id: CVE-2026-96654
+    added: 2026-10-20
+    due: 2026-10-23
+  - id: CVE-2026-96655
+    added: 2026-10-20
+    due: 2026-11-03
+  - id: CVE-2026-96656
+    added: 2026-10-20
+    due: 2026-10-23
+  - id: CVE-2026-96951
+    added: 2026-10-13
+    due: 2026-10-16
+  - id: CVE-2026-97229
+    added: 2026-10-29
+    due: 2026-11-01
