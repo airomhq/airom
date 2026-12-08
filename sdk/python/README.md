@@ -1,7 +1,7 @@
 # airom — Python SDK
 
-Python SDK for [AIROM](https://github.com/airomhq/airom), the open-source **AI Bill of
-Materials (AIBOM) scanner**. Discover AI assets — models, prompts, datasets, embeddings,
+Python SDK for [AIROM](https://airom.dev), the **AI Bill of Materials (AIBOM)
+scanner**. Discover AI assets — models, prompts, datasets, embeddings,
 vector databases, frameworks, serving infrastructure — across code, containers, and
 Kubernetes, and get them back as typed Python objects.
 
@@ -158,15 +158,14 @@ venv's interpreter.
 
 Wheels are published for macOS (Intel + Apple Silicon), Linux (x86-64 + arm64, glibc +
 musl), and Windows (x86-64 + arm64). Every one is installed and executed on the platform it
-targets before it is published; see the smoke jobs in
-[`release-pypi.yml`](../../.github/workflows/release-pypi.yml).
+targets before it is published.
 
 Anywhere else, pip falls back to the **sdist**, which ships the Python library and no
 binary — and cannot build one, since it does not contain the Go module. Rather than
 install successfully and leave you without a scanner, that build now **fails** and says so.
-To proceed, either install the binary for your platform from the
-[releases page](https://github.com/airomhq/airom/releases) and put it on your `PATH`, or
-take the library alone:
+To proceed, either use a platform with a prebuilt wheel (see
+[installation](https://docs.airom.dev/installation)), put an `airom` binary you already
+have on your `PATH`, or take the library alone:
 
 ```bash
 AIROM_SKIP_BUNDLE=1 pip install airom
@@ -237,4 +236,6 @@ does not free it. Test the whole path first with the manual `workflow_dispatch` 
 
 ## License
 
-Apache-2.0, same as AIROM.
+Proprietary. Free to install and use; see `LICENSE` in the package for the
+terms, and `THIRD_PARTY_NOTICES.txt` for the open-source components the bundled
+`airom` executable includes.

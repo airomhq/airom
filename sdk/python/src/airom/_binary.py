@@ -93,9 +93,7 @@ def find_binary(explicit: str | os.PathLike[str] | None = None) -> str:
         "Fix it with any of:\n"
         "  • pip install a platform wheel — it bundles the binary and puts\n"
         "    'airom' on your PATH\n"
-        "  • go install github.com/airomhq/airom/cmd/airom@latest   "
-        "(then ensure $(go env GOPATH)/bin is on PATH)\n"
-        "  • download a release binary from https://github.com/airomhq/airom/releases\n"
+        "    (supported platforms: https://docs.airom.dev/installation)\n"
         f"  • point {_ENV_VAR} at an existing binary\n"
         "  • pass binary='/path/to/airom' to the scan call"
     )

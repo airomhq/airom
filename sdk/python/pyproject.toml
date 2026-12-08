@@ -5,11 +5,12 @@ build-backend = "hatchling.build"
 [project]
 name = "airom"
 dynamic = ["version"]
-description = "Python SDK for AIROM — the open-source AI Bill of Materials (AIBOM) scanner"
+description = "Python SDK for AIROM, the AI Bill of Materials (AIBOM) scanner"
 readme = "README.md"
-license = "Apache-2.0"
+license = "LicenseRef-AIROM-Proprietary"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.txt"]
 requires-python = ">=3.10"
-authors = [{ name = "AIROM Authors" }]
+authors = [{ name = "Rohan Patel" }]
 keywords = [
   "aibom", "ai-bill-of-materials", "sbom", "ml-bom", "cyclonedx", "sarif",
   "ai-security", "llm-security", "ml-security", "mlsecops", "ai-governance",
@@ -20,7 +21,6 @@ classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Developers",
   "Intended Audience :: Information Technology",
-  "License :: OSI Approved :: Apache Software License",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
@@ -35,10 +35,8 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/airomhq/airom"
+Homepage = "https://airom.dev"
 Documentation = "https://docs.airom.dev"
-Source = "https://github.com/airomhq/airom"
-Issues = "https://github.com/airomhq/airom/issues"
 
 [project.optional-dependencies]
 # `build` is a TEST dependency, not just a release tool: test_wheel_puts_airom_on_path

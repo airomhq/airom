@@ -1,0 +1,55 @@
+AIROM Proprietary License
+
+Copyright (c) 2026 Rohan Patel. All rights reserved.
+
+AIROM, including the airom executable, the airom Python package, their
+embedded rule packs, catalogs and specifications, and all accompanying
+documentation (together, the "Software"), is proprietary and is licensed,
+not sold.
+
+1. Grant. Subject to the terms of this license, you may install and run the
+   Software, for personal, internal or commercial purposes, to scan code,
+   containers and other material that you own or are authorized to scan, and
+   you may use, store and share the reports the Software produces.
+
+2. Restrictions. Except as expressly permitted above, or to the extent
+   applicable law grants you a right that cannot be waived, you may not:
+   (a) copy, distribute, sublicense, sell, rent, lease or otherwise make the
+       Software available to any third party, other than by referring them
+       to the official distribution channel;
+   (b) modify, translate or create derivative works of the Software;
+   (c) reverse engineer, decompile, disassemble or otherwise attempt to
+       derive the source code, rule content or internal structure of the
+       Software;
+   (d) extract, republish or reuse the rule packs, catalogs or other data
+       embedded in the Software separately from the Software; or
+   (e) remove or alter any copyright, license or attribution notice.
+
+3. Third-party components. The Software includes open-source components that
+   are licensed to you under their own terms, reproduced in the file
+   THIRD_PARTY_NOTICES.txt. Nothing in this license restricts your rights
+   under those terms with respect to those components.
+
+4. Earlier releases. Versions of AIROM released before this license took
+   effect were made available under the Apache License, Version 2.0. Copies
+   of those versions remain governed by that license. This license applies
+   to every later version.
+
+5. Ownership. All rights, title and interest in the Software, including all
+   intellectual property rights, remain with the copyright holder. No rights
+   are granted other than those expressly stated in this license.
+
+6. Termination. This license ends automatically if you breach any of its
+   terms. On termination you must stop using the Software and delete all
+   copies in your possession.
+
+7. No warranty. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+   KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+   THE SOFTWARE REPORTS WHAT IT DETECTS; IT DOES NOT GUARANTEE THAT EVERY AI
+   ASSET, VULNERABILITY OR RISK IN THE SCANNED MATERIAL HAS BEEN FOUND.
+
+8. Limitation of liability. TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO
+   EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+   FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.

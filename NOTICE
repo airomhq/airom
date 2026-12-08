@@ -1,12 +1,20 @@
 AIROM — AI Bill of Materials (AIBOM) scanner
-Copyright 2026 AIROM Authors
+Copyright (c) 2026 Rohan Patel. All rights reserved.
 
-This product is licensed under the Apache License, Version 2.0 (the "License").
-You may not use this product except in compliance with the License. A copy of
-the License is distributed with this product in the LICENSE file and is also
-available at:
+AIROM is proprietary software, licensed under the terms in the LICENSE file.
+Versions released before that license took effect were made available under
+the Apache License, Version 2.0, and copies of them remain governed by it.
 
-    http://www.apache.org/licenses/LICENSE-2.0
+Contributions
+-------------
+Portions of AIROM were contributed under the Apache License, Version 2.0,
+which permits their inclusion in this product. With thanks to:
 
-Third-party dependencies are retrieved via Go modules and retain their own
-copyright notices and licenses; refer to each module's source for details.
+  Neel Bhatt — the `airom diff` command (semantic AIBOM delta)
+
+Third-party components
+----------------------
+The airom executable statically links open-source components that remain
+under their own licenses. Their notices are reproduced in full in
+sdk/python/THIRD_PARTY_NOTICES.txt, which ships inside every wheel.
+Regenerate it with `make notices` whenever go.mod changes.

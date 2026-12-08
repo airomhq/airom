@@ -42,7 +42,7 @@ BUILDFLAGS = -trimpath
 # random teaches people to re-run red builds without reading them.
 FUZZ_TIME ?= 10s
 
-.PHONY: all build install test cover lint fmt vet generate golden fuzz clean help
+.PHONY: all build install test cover lint fmt vet generate golden fuzz clean help notices
 
 all: build ## Default target: build the binary
 
@@ -111,6 +111,9 @@ test-heavy: ## Run the heavy perf trees (10x files + a 200 MB model file); slow,
 	AIROM_PERF_HEAVY=1 go test -run 'Heavy|BigFile' ./internal/perf/...
 
 .PHONY: docs
+notices: ## Regenerate sdk/python/THIRD_PARTY_NOTICES.txt from the modules linked into airom (run after any go.mod change)
+	python3 -I sdk/python/scripts/gen_third_party_notices.py
+
 docs: ## Where the documentation lives (it is a separate repository)
 	@echo "The docs site moved to github.com/airomhq/airom-web (docs-site/),"
 	@echo "which deploys to https://docs.airom.dev."

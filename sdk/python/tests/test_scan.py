@@ -284,7 +284,9 @@ def test_sdist_install_fails_loudly_rather_than_shipping_no_command(tmp_path):
     )
     out = proc.stdout + proc.stderr
     assert "AIROM_SKIP_BUNDLE=1" in out, f"the failure does not say how to proceed:\n{out}"
-    assert "releases" in out, f"the failure does not point at the binary downloads:\n{out}"
+    assert "docs.airom.dev/installation" in out, (
+        f"the failure does not point at the supported platforms:\n{out}"
+    )
 
 
 def test_skip_bundle_still_builds_a_library_only_wheel(tmp_path):
