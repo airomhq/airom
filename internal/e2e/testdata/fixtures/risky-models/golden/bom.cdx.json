@@ -332,7 +332,7 @@
       "id": "AIROM-RISK-GGUF-TEMPLATE",
       "source": {
         "name": "airom",
-        "url": "https://github.com/airomhq/airom/blob/main/docs/risks.md#gguf-template"
+        "url": "https://docs.airom.dev/concepts/risks#gguf-template"
       },
       "ratings": [
         {
@@ -364,7 +364,7 @@
       "id": "AIROM-RISK-KERAS-LAMBDA",
       "source": {
         "name": "airom",
-        "url": "https://github.com/airomhq/airom/blob/main/docs/risks.md#keras-lambda"
+        "url": "https://docs.airom.dev/concepts/risks#keras-lambda"
       },
       "ratings": [
         {
@@ -396,7 +396,7 @@
       "id": "AIROM-RISK-SAVEDMODEL-PYFUNC",
       "source": {
         "name": "airom",
-        "url": "https://github.com/airomhq/airom/blob/main/docs/risks.md#savedmodel-pyfunc"
+        "url": "https://docs.airom.dev/concepts/risks#savedmodel-pyfunc"
       },
       "ratings": [
         {
@@ -428,7 +428,7 @@
       "id": "AIROM-RISK-UNSAFE-LOAD",
       "source": {
         "name": "airom",
-        "url": "https://github.com/airomhq/airom/blob/main/docs/risks.md#unsafe-load"
+        "url": "https://docs.airom.dev/concepts/risks#unsafe-load"
       },
       "ratings": [
         {
@@ -456,7 +456,7 @@
       "id": "AIROM-RISK-PICKLE-IMPORT",
       "source": {
         "name": "airom",
-        "url": "https://github.com/airomhq/airom/blob/main/docs/risks.md#pickle-import"
+        "url": "https://docs.airom.dev/concepts/risks#pickle-import"
       },
       "ratings": [
         {

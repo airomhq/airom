@@ -835,7 +835,7 @@ func buildVulnerabilities(inv *airom.Inventory) []cyclonedx.Vulnerability {
 
 // riskDocURL is the stable documentation anchor for a risk slug.
 func riskDocURL(slug string) string {
-	return "https://github.com/airomhq/airom/blob/main/docs/risks.md#" + slug
+	return "https://docs.airom.dev/concepts/risks#" + slug
 }
 
 // riskEvidence renders a risk occurrence as "path:line" (or "path" for a

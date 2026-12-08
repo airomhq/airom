@@ -7,7 +7,7 @@
         "driver": {
           "name": "airom",
           "semanticVersion": "dev",
-          "informationUri": "https://github.com/airomhq/airom",
+          "informationUri": "https://airom.dev",
           "rules": [
             {
               "id": "manifest/pypi-requirements",
@@ -18,7 +18,7 @@
               "defaultConfiguration": {
                 "level": "note"
               },
-              "helpUri": "https://github.com/airomhq/airom/blob/main/docs/",
+              "helpUri": "https://docs.airom.dev/",
               "properties": {
                 "airom:method": "manifest-analysis"
               }
@@ -32,7 +32,7 @@
               "defaultConfiguration": {
                 "level": "note"
               },
-              "helpUri": "https://github.com/airomhq/airom/blob/main/docs/",
+              "helpUri": "https://docs.airom.dev/",
               "properties": {
                 "airom:method": "source-code-analysis"
               }
@@ -46,7 +46,7 @@
               "defaultConfiguration": {
                 "level": "note"
               },
-              "helpUri": "https://github.com/airomhq/airom/blob/main/docs/",
+              "helpUri": "https://docs.airom.dev/",
               "properties": {
                 "airom:method": "source-code-analysis"
               }

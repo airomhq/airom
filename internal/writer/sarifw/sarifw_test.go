@@ -225,7 +225,7 @@ func TestEnvelope(t *testing.T) {
 	if run.ColumnKind != "utf16CodeUnits" {
 		t.Errorf("columnKind = %q", run.ColumnKind)
 	}
-	if run.Tool.Driver.Name != "airom" || run.Tool.Driver.InformationURI != "https://github.com/airomhq/airom" {
+	if run.Tool.Driver.Name != "airom" || run.Tool.Driver.InformationURI != "https://airom.dev" {
 		t.Errorf("driver = %+v", run.Tool.Driver)
 	}
 	if got := run.OriginalURIBaseIDs["SRCROOT"].URI; got != "file:///home/user/proj/" {

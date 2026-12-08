@@ -7,7 +7,7 @@
         "driver": {
           "name": "airom",
           "semanticVersion": "dev",
-          "informationUri": "https://github.com/airomhq/airom",
+          "informationUri": "https://airom.dev",
           "rules": [
             {
               "id": "manifest/pypi-requirements",
@@ -18,7 +18,7 @@
               "defaultConfiguration": {
                 "level": "note"
               },
-              "helpUri": "https://github.com/airomhq/airom/blob/main/docs/",
+              "helpUri": "https://docs.airom.dev/",
               "properties": {
                 "airom:method": "manifest-analysis"
               }
@@ -32,7 +32,7 @@
               "defaultConfiguration": {
                 "level": "note"
               },
-              "helpUri": "https://github.com/airomhq/airom/blob/main/docs/",
+              "helpUri": "https://docs.airom.dev/",
               "properties": {
                 "airom:method": "binary-analysis"
               }
@@ -46,7 +46,7 @@
               "defaultConfiguration": {
                 "level": "note"
               },
-              "helpUri": "https://github.com/airomhq/airom/blob/main/docs/",
+              "helpUri": "https://docs.airom.dev/",
               "properties": {
                 "airom:method": "binary-analysis"
               }
@@ -60,7 +60,7 @@
               "defaultConfiguration": {
                 "level": "note"
               },
-              "helpUri": "https://github.com/airomhq/airom/blob/main/docs/",
+              "helpUri": "https://docs.airom.dev/",
               "properties": {
                 "airom:method": "binary-analysis"
               }
@@ -74,7 +74,7 @@
               "defaultConfiguration": {
                 "level": "note"
               },
-              "helpUri": "https://github.com/airomhq/airom/blob/main/docs/",
+              "helpUri": "https://docs.airom.dev/",
               "properties": {
                 "airom:method": "binary-analysis"
               }
@@ -88,7 +88,7 @@
               "defaultConfiguration": {
                 "level": "note"
               },
-              "helpUri": "https://github.com/airomhq/airom/blob/main/docs/",
+              "helpUri": "https://docs.airom.dev/",
               "properties": {
                 "airom:method": "source-code-analysis"
               }
@@ -102,7 +102,7 @@
               "defaultConfiguration": {
                 "level": "warning"
               },
-              "helpUri": "https://github.com/airomhq/airom/blob/main/docs/risks.md#gguf-template",
+              "helpUri": "https://docs.airom.dev/concepts/risks#gguf-template",
               "properties": {
                 "airom:risk.severity": "medium",
                 "security-severity": "5.0"
@@ -117,7 +117,7 @@
               "defaultConfiguration": {
                 "level": "error"
               },
-              "helpUri": "https://github.com/airomhq/airom/blob/main/docs/risks.md#keras-lambda",
+              "helpUri": "https://docs.airom.dev/concepts/risks#keras-lambda",
               "properties": {
                 "airom:risk.severity": "high",
                 "security-severity": "8.0"
@@ -132,7 +132,7 @@
               "defaultConfiguration": {
                 "level": "error"
               },
-              "helpUri": "https://github.com/airomhq/airom/blob/main/docs/risks.md#pickle-import",
+              "helpUri": "https://docs.airom.dev/concepts/risks#pickle-import",
               "properties": {
                 "airom:risk.severity": "high",
                 "security-severity": "8.0"
@@ -147,7 +147,7 @@
               "defaultConfiguration": {
                 "level": "warning"
               },
-              "helpUri": "https://github.com/airomhq/airom/blob/main/docs/risks.md#savedmodel-pyfunc",
+              "helpUri": "https://docs.airom.dev/concepts/risks#savedmodel-pyfunc",
               "properties": {
                 "airom:risk.severity": "medium",
                 "security-severity": "5.0"
@@ -162,7 +162,7 @@
               "defaultConfiguration": {
                 "level": "warning"
               },
-              "helpUri": "https://github.com/airomhq/airom/blob/main/docs/risks.md#unsafe-load",
+              "helpUri": "https://docs.airom.dev/concepts/risks#unsafe-load",
               "properties": {
                 "airom:risk.severity": "medium",
                 "security-severity": "5.0"

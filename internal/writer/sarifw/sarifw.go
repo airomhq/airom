@@ -25,8 +25,9 @@ const (
 	schemaURI      = "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json"
 	sarifVersion   = "2.1.0"
 	columnKind     = "utf16CodeUnits"
-	informationURI = "https://github.com/airomhq/airom"
-	helpURI        = "https://github.com/airomhq/airom/blob/main/docs/"
+	informationURI = "https://airom.dev"
+	helpURI        = "https://docs.airom.dev/"
+	riskHelpURI    = "https://docs.airom.dev/concepts/risks"
 	srcRootID      = "SRCROOT"
 	fingerprintKey = "airomComponentIdentity/v1"
 )
@@ -219,7 +220,7 @@ func buildRiskRules(comps []airom.Component, offset int) ([]sarifRule, map[strin
 			Name:                 upperCamelCase(ruleID),
 			ShortDescription:     sarifText{Text: meta.Description},
 			DefaultConfiguration: sarifConfig{Level: riskLevel(meta.Severity)},
-			HelpURI:              helpURI + "risks.md#" + meta.Slug,
+			HelpURI:              riskHelpURI + "#" + meta.Slug,
 			Properties: map[string]any{
 				"security-severity":   securitySeverity(meta.Severity),
 				"airom:risk.severity": string(meta.Severity),

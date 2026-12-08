@@ -503,7 +503,7 @@
       "id": "AIROM-RISK-PICKLE-IMPORT",
       "source": {
         "name": "airom",
-        "url": "https://github.com/airomhq/airom/blob/main/docs/risks.md#pickle-import"
+        "url": "https://docs.airom.dev/concepts/risks#pickle-import"
       },
       "ratings": [
         {
