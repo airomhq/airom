@@ -5,9 +5,9 @@ web split, `make` and a single `git push` covered everything; now a release that
 updates only this repo ships a documentation site advertising the previous
 version, and nothing fails to tell you.
 
-## The version appears in five places
+## Where the version appears
 
-Four here, one in [airomhq/airom-web](https://github.com/airomhq/airom-web):
+Four files here, three in [airomhq/airom-web](https://github.com/airomhq/airom-web):
 
 | Repo | File | Form |
 |---|---|---|
@@ -15,16 +15,17 @@ Four here, one in [airomhq/airom-web](https://github.com/airomhq/airom-web):
 | airom | `sdk/python/README.md` | `airom <version>` |
 | airom | `README.md` | `**v<version>**, early but real.` |
 | airom | `docs/project-status.md` | `AIROM is at **v<version>**` |
-| **airom-web** | `docs-site/installation.mdx` | **four times**: see below |
+| **airom-web** | `docs-site/installation.mdx`, `docs-site/ci/github-actions.mdx`, `www/index.html` | see below |
 
-The four in `installation.mdx` are the callout, `@latest resolves to…`, the
-`airom version` sample output under the pip/pipx tab (which carries a commit
-and build date too, so bump those to the real ones or the block contradicts
-itself), and the `git describe` example under `make build`. Grep, do not count
-from memory:
+In airom-web: `installation.mdx` carries the callout (`AIROM is at …`) and the
+`airom version` sample output, which also shows a commit, build date and Go
+version, so take the whole block from `airom version` run on the wheel PyPI
+actually serves, or it contradicts itself. `ci/github-actions.mdx` pins
+`pip install airom==<version>`, and `www/index.html` shows the version twice (the
+"Get AIROM" panel and the footer). Grep, do not count from memory:
 
 ```bash
-grep -n "<previous version>" docs-site/installation.mdx
+git grep -n "<previous version>" -- docs-site www
 ```
 
 Not the Go binary: its version comes from the tag at build time via ldflags
@@ -47,8 +48,8 @@ notes, and changelog entries. They describe what a specific version did.
 
    Read each hit. Anything left should be deliberate history, not an oversight.
 
-3. **Bump `docs-site/installation.mdx` in airom-web**, both occurrences, and
-   push. This is the step the split made easy to forget.
+3. **Bump airom-web** (the files above) once the wheel is on PyPI, and push. This
+   is the step the split made easy to forget.
 
 4. **Full sweep here.**
 
