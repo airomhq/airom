@@ -373,7 +373,7 @@ The documentation site and the landing page are built from
 
 ## Project status
 
-**v0.5.1**, early but real. The pipeline, detectors, writers, and overlays are
+**v0.5.2**, early but real. The pipeline, detectors, writers, and overlays are
 implemented and tested; expect rough edges.
 
 Known gaps, each also surfaced in the affected flag's `--help`:
