@@ -1,0 +1,205 @@
+{
+  "deployment.yml": [
+    {
+      "Claim": {
+        "Kind": "service",
+        "Name": "azure-ml",
+        "Group": "",
+        "Version": "",
+        "Provider": "azure-ml",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": null,
+        "Data": null,
+        "Infra": null,
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 1
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.9
+      },
+      "Relations": null
+    },
+    {
+      "Claim": {
+        "Kind": "registry-model",
+        "Name": "credit-model",
+        "Group": "",
+        "Version": "",
+        "Provider": "azure-ml",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": null,
+        "Data": null,
+        "Infra": null,
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 4
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.85
+      },
+      "Relations": null
+    }
+  ],
+  "job.yaml": [
+    {
+      "Claim": {
+        "Kind": "service",
+        "Name": "azure-ml",
+        "Group": "",
+        "Version": "",
+        "Provider": "azure-ml",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": null,
+        "Data": null,
+        "Infra": null,
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 1
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.9
+      },
+      "Relations": null
+    },
+    {
+      "Claim": {
+        "Kind": "registry-model",
+        "Name": "Llama-3-8B",
+        "Group": "",
+        "Version": "",
+        "Provider": "azure-ml",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": null,
+        "Data": null,
+        "Infra": null,
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 6
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.85
+      },
+      "Relations": null
+    },
+    {
+      "Claim": {
+        "Kind": "registry-model",
+        "Name": "scorer",
+        "Group": "",
+        "Version": "",
+        "Provider": "azure-ml",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": null,
+        "Data": null,
+        "Infra": null,
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 9
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.85
+      },
+      "Relations": null
+    }
+  ],
+  "model.yml": [
+    {
+      "Claim": {
+        "Kind": "service",
+        "Name": "azure-ml",
+        "Group": "",
+        "Version": "",
+        "Provider": "azure-ml",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": null,
+        "Data": null,
+        "Infra": null,
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 1
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.9
+      },
+      "Relations": null
+    },
+    {
+      "Claim": {
+        "Kind": "registry-model",
+        "Name": "churn-model",
+        "Group": "",
+        "Version": "",
+        "Provider": "azure-ml",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": null,
+        "Data": null,
+        "Infra": null,
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 2
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.85
+      },
+      "Relations": null
+    }
+  ],
+  "unrelated.yml": null
+}

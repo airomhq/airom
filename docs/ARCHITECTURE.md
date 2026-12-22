@@ -164,6 +164,7 @@ airom/
 │   │   ├── prompt/             #   prompt files (txt/md/yaml/jinja), template heuristics
 │   │   ├── dataset/            #   CSV/JSONL/Parquet/Arrow signatures
 │   │   ├── infra/              #   Dockerfile/compose/k8s-manifest AI-infra signals
+│   │   ├── cloud/              #   Terraform/CloudFormation/Azure ML YAML/MLflow MLmodel
 │   │   ├── project/            #   phase-2: hfdir, adapterlink, configbind, raglink, lockjoin
 │   │   └── all/                #   GENERATED registration list (go generate) — no hand-edited hotspot
 │   ├── assemble/               # identity, merge, confidence calculus, param binder, relation resolver
@@ -224,6 +225,7 @@ type ComponentKind string
 const (
     KindHostedLLM      ComponentKind = "hosted-llm"       // API model ref: gpt-4.1, claude-*
     KindHubModel       ComponentKind = "hub-model"          // hub repo id, run locally
+    KindRegistryModel  ComponentKind = "registry-model"   // MLflow/SageMaker/Azure ML/Vertex entry
     KindLocalModelFile ComponentKind = "local-model-file" // weights on disk/in image
     KindEmbeddingModel ComponentKind = "embedding-model"  // hosted or local, embedding task
     KindFramework      ComponentKind = "framework"        // langchain, transformers, vllm…
@@ -994,7 +996,7 @@ ns + invocations) into the Inventory, maintainers triage detector #217 with data
 | Prompt assets (files, PromptTemplate, system_prompt) | `internal/detectors/prompt` + `rules/prompts/*.yaml` |
 | Datasets (CSV/JSONL/Parquet/Arrow, `load_dataset`, Kaggle, HF) | `internal/detectors/dataset` + `rules/datasets/*.yaml` |
 | AI configs (temperature, top_p, top_k, max_tokens, context, seed, stop, reasoning effort, response format) | `capture_params` + `rules/params/*.yaml` + phase-2 `configbind` (§9.5) |
-| AI infra (Ollama, vLLM, TGI, Ray Serve, SageMaker, Vertex, Azure ML, Inference Endpoints) | `rules/infra/*.yaml` + `internal/detectors/infra` (Dockerfile/compose/k8s) |
+| AI infra (Ollama, vLLM, TGI, Ray Serve, SageMaker, Vertex, Azure ML, Inference Endpoints) | `rules/infra/*.yaml` + `internal/detectors/infra` (Dockerfile/compose/k8s) + `internal/detectors/cloud` (Terraform, CloudFormation, Azure ML YAML) |
 | RAG components (retrievers, rerankers, chunking, knowledge bases) | phase-2 `raglink` stitcher → `rag-pipeline` composite + CONTAINS/QUERIES/EMBEDS_WITH edges |
 | Languages: Python, JS, TS, Go, Java, Rust, C#, Kotlin | region lexers (all) + `go/parser` (Go) |
 | Scan targets: fs, repo, image, k8s | `internal/source/*` (§7) |

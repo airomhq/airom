@@ -1,0 +1,26 @@
+# rules/infra/gcp-ai.yaml — Google Cloud AI APIs (Vision, Language, Speech, …).
+# Vertex AI and Gemini have packs of their own.
+pack: gcp-ai
+version: 1
+rules:
+  - id: gcp-ai/import
+    kind: service
+    provider: google-cloud
+    languages: [python]
+    keywords: ["google.cloud"]
+    pattern: '\b(?:from\s+google\.cloud\s+import\s+|(?:import|from)\s+google\.cloud\.)(?P<service>vision|language|speech|translate|documentai|dialogflow|videointelligence|texttospeech)(?:_v\w+)?\b'
+    regions: [code]
+    claim: { name: "google-cloud-${service}" }
+    confidence: 0.75
+
+  # The client construction, which also covers the second name of
+  # `from google.cloud import vision, language_v1`.
+  - id: gcp-ai/client
+    kind: service
+    provider: google-cloud
+    languages: [python]
+    keywords: ["ImageAnnotatorClient", "LanguageServiceClient", "SpeechClient", "TranslationServiceClient", "DocumentProcessorServiceClient", "SessionsClient", "VideoIntelligenceServiceClient", "TextToSpeechClient"]
+    pattern: '\b(?P<service>vision|language|speech|translate|documentai|dialogflow|videointelligence|texttospeech)(?:_v\w+)?\.(?:ImageAnnotator|LanguageService|Speech|TranslationService|DocumentProcessorService|Sessions|VideoIntelligenceService|TextToSpeech)(?:Async)?Client\s*\('
+    regions: [code]
+    claim: { name: "google-cloud-${service}" }
+    confidence: 0.85

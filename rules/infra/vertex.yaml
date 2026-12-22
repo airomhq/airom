@@ -1,6 +1,6 @@
 # rules/infra/vertex.yaml — Google Vertex AI serving references.
 pack: vertex
-version: 1
+version: 2
 rules:
   - id: vertex/import
     kind: service
@@ -21,3 +21,24 @@ rules:
     regions: [code]
     claim: { name: "vertex-ai" }
     confidence: 0.7
+
+  # projects/P/locations/L/models/M is a Model Registry entry. Google's own
+  # models live under publishers/google/models/ and do not match.
+  - id: vertex/model-resource
+    kind: registry-model
+    provider: gcp-vertex
+    keywords: ["/locations/"]
+    pattern: '\bprojects/[\w\-]+/locations/[\w\-]+/models/(?P<model>[A-Za-z0-9][\w\-]*)'
+    regions: [code, string]
+    claim: { name: "${model}" }
+    confidence: 0.85
+
+  - id: vertex/model-upload
+    kind: registry-model
+    provider: gcp-vertex
+    languages: [python]
+    keywords: ["Model.upload"]
+    pattern: '\baiplatform\.Model\.upload\s*\([^)]*?\bdisplay_name\s*=\s*["''](?P<model>[A-Za-z0-9][\w.\- ]*)["'']'
+    regions: [code, string]
+    claim: { name: "${model}" }
+    confidence: 0.85

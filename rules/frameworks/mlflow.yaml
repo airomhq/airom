@@ -1,6 +1,6 @@
 # rules/frameworks/mlflow.yaml — MLflow (LLM flavors + model logging) usage.
 pack: mlflow
-version: 2
+version: 3
 rules:
   - id: mlflow/import
     kind: framework
@@ -22,3 +22,38 @@ rules:
     regions: [code]
     claim: { name: "mlflow" }
     confidence: 0.7
+
+  # models:/<name>/<version|stage> and models:/<name>@<alias> address the model
+  # registry. The suffix is required: MLflow 3 also writes models:/<model_id>
+  # for a logged model, and that id names a run's output, not a registry entry.
+  - id: mlflow/registry-uri
+    kind: registry-model
+    provider: mlflow
+    keywords: ["models:/"]
+    pattern: '["'']models:/(?P<model>[A-Za-z0-9][\w.\- ]*)[/@][\w.\-]+["'']'
+    regions: [code, string]
+    claim: { name: "${model}" }
+    confidence: 0.9
+
+  # Registration by name. register_model must be MLflow's: timm and others
+  # export a register_model of their own.
+  - id: mlflow/registered-name
+    kind: registry-model
+    provider: mlflow
+    languages: [python]
+    keywords: ["registered_model_name", "register_model", "create_registered_model"]
+    pattern: '(?:\bregistered_model_name\s*=\s*|\bmlflow\.register_model\s*\(\s*[^,()]+,\s*(?:name\s*=\s*)?|\.create_registered_model\s*\(\s*(?:name\s*=\s*)?)["''](?P<model>[A-Za-z0-9][\w.\- ]*)["'']'
+    regions: [code, string]
+    claim: { name: "${model}" }
+    confidence: 0.85
+
+  - id: mlflow/registered-name-variable
+    kind: registry-model
+    provider: mlflow
+    languages: [python]
+    keywords: ["registered_model_name", "register_model", "create_registered_model"]
+    pattern: '(?:\bregistered_model_name\s*=\s*|\bmlflow\.register_model\s*\(\s*[^,()]+,\s*(?:name\s*=\s*)?|\.create_registered_model\s*\(\s*(?:name\s*=\s*)?)(?P<model>[A-Za-z_][\w.]*)\s*[,)]'
+    resolve: { model: '[A-Za-z0-9][\w.\- ]*' }
+    regions: [code]
+    claim: { name: "${model}" }
+    confidence: 0.75

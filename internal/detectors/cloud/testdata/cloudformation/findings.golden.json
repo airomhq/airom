@@ -1,0 +1,203 @@
+{
+  "other.yaml": null,
+  "stack.json": [
+    {
+      "Claim": {
+        "Kind": "service",
+        "Name": "sagemaker",
+        "Group": "",
+        "Version": "",
+        "Provider": "aws-sagemaker",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": null,
+        "Data": null,
+        "Infra": null,
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 4
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.9
+      },
+      "Relations": null
+    },
+    {
+      "Claim": {
+        "Kind": "service",
+        "Name": "fraud-endpoint",
+        "Group": "",
+        "Version": "",
+        "Provider": "aws-sagemaker",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": null,
+        "Data": null,
+        "Infra": null,
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 5
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.85
+      },
+      "Relations": null
+    }
+  ],
+  "template.yaml": [
+    {
+      "Claim": {
+        "Kind": "service",
+        "Name": "sagemaker",
+        "Group": "",
+        "Version": "",
+        "Provider": "aws-sagemaker",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": null,
+        "Data": null,
+        "Infra": null,
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 4
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.9
+      },
+      "Relations": null
+    },
+    {
+      "Claim": {
+        "Kind": "registry-model",
+        "Name": "pricing-model",
+        "Group": "",
+        "Version": "",
+        "Provider": "aws-sagemaker",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": null,
+        "Data": null,
+        "Infra": null,
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 6
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.85
+      },
+      "Relations": null
+    },
+    {
+      "Claim": {
+        "Kind": "hub-model",
+        "Name": "mistralai/Mistral-7B-Instruct-v0.3",
+        "Group": "",
+        "Version": "",
+        "Provider": "huggingface",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": null,
+        "Data": null,
+        "Infra": null,
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 9
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.85
+      },
+      "Relations": null
+    },
+    {
+      "Claim": {
+        "Kind": "service",
+        "Name": "bedrock",
+        "Group": "",
+        "Version": "",
+        "Provider": "aws-bedrock",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": null,
+        "Data": null,
+        "Infra": null,
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 15
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.9
+      },
+      "Relations": null
+    },
+    {
+      "Claim": {
+        "Kind": "hosted-llm",
+        "Name": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+        "Group": "",
+        "Version": "",
+        "Provider": "aws-bedrock",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": null,
+        "Data": null,
+        "Infra": null,
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 18
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.85
+      },
+      "Relations": null
+    }
+  ]
+}

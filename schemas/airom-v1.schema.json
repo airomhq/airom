@@ -213,6 +213,7 @@
         "hosted-llm",
         "local-model-file",
         "hub-model",
+        "registry-model",
         "embedding-model",
         "framework",
         "library",

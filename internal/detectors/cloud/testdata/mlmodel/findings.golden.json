@@ -1,0 +1,41 @@
+{
+  "churn/MLmodel": [
+    {
+      "Claim": {
+        "Kind": "local-model-file",
+        "Name": "churn",
+        "Group": "",
+        "Version": "",
+        "Provider": "local",
+        "VersionConstraint": "",
+        "Licenses": null,
+        "Hashes": null,
+        "DownloadLocation": "",
+        "Model": {
+          "Task": "",
+          "Architecture": "",
+          "ParamCount": 0,
+          "Quantization": "",
+          "ContextLength": 0,
+          "Format": "mlflow",
+          "BaseModel": "",
+          "Card": null
+        },
+        "Data": null,
+        "Infra": null,
+        "Package": null,
+        "Risks": null
+      },
+      "Occurrence": {
+        "location": {
+          "path": "",
+          "line": 2
+        },
+        "detectorId": "",
+        "method": "config-analysis",
+        "confidence": 0.9
+      },
+      "Relations": null
+    }
+  ]
+}

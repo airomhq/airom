@@ -67,9 +67,12 @@ Format `<pack>/<slug>`, e.g. `openai/model-literal`. Constraints:
 One of the rule-expressible component kinds:
 
 ```
-hosted-llm · hub-model · embedding-model · framework · library · vector-db ·
+hosted-llm · hub-model · registry-model · embedding-model · framework · library · vector-db ·
 prompt · dataset · ai-config · infra · service
 ```
+
+`registry-model` is newer than v0.5.1, which rejects a pack that uses it. The same limit as
+`exclude` and `resolve` applies: do not use it in the airom-rules channel yet.
 
 Not expressible by rules, by design: `local-model-file` (binary header parsers own it),
 `rag-pipeline` (synthesized by phase-2 detectors), `application` (the scan root, minted by

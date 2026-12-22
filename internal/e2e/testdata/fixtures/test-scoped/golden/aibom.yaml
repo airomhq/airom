@@ -366,6 +366,22 @@ stats:
   contentBytes: 1522
   detectors:
     - findings: 0
+      id: cloud/azureml
+      invocations: 0
+      ns: 0
+    - findings: 0
+      id: cloud/cloudformation
+      invocations: 0
+      ns: 0
+    - findings: 0
+      id: cloud/mlmodel
+      invocations: 0
+      ns: 0
+    - findings: 0
+      id: cloud/terraform
+      invocations: 0
+      ns: 0
+    - findings: 0
       id: dataset/file
       invocations: 0
       ns: 0
@@ -518,6 +534,10 @@ stats:
   filesWalked: 4
   headerBytes: 1522
   selection:
+    - 'cloud/azureml: selected by "default"'
+    - 'cloud/cloudformation: selected by "default"'
+    - 'cloud/mlmodel: selected by "default"'
+    - 'cloud/terraform: selected by "default"'
     - 'dataset/file: selected by "default"'
     - 'frozen/pyinstaller: selected by "default"'
     - 'gosrc/ast: selected by "default"'

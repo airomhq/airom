@@ -1,0 +1,26 @@
+# rules/infra/aws-ai.yaml — AWS managed AI services (Comprehend, Rekognition, …).
+# Bedrock and SageMaker have packs of their own.
+pack: aws-ai
+version: 1
+rules:
+  # boto3.client("rekognition") / session.client(service_name="textract").
+  - id: aws-ai/boto3-client
+    kind: service
+    provider: aws
+    languages: [python]
+    keywords: ["comprehend", "rekognition", "textract", "transcribe", "translate", "polly", "lexv2-runtime", "kendra", "personalize-runtime"]
+    pattern: '\.(?:client|resource)\s*\(\s*(?:service_name\s*=\s*)?["''](?P<service>comprehend|comprehendmedical|rekognition|textract|transcribe|translate|polly|lexv2-runtime|kendra|personalize-runtime)["'']'
+    regions: [code, string]
+    claim: { name: "${service}" }
+    confidence: 0.85
+
+  # AWS SDK for JavaScript v3.
+  - id: aws-ai/js-client
+    kind: service
+    provider: aws
+    languages: [javascript, typescript]
+    keywords: ["@aws-sdk/client-"]
+    pattern: '["'']@aws-sdk/client-(?P<service>comprehend|comprehendmedical|rekognition|textract|transcribe|translate|polly|kendra|personalize-runtime)["'']'
+    regions: [code, string]
+    claim: { name: "${service}" }
+    confidence: 0.75

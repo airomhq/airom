@@ -255,6 +255,10 @@
     "contentBytes": 1374,
     "durationNs": 0,
     "selection": [
+      "cloud/azureml: selected by \"default\"",
+      "cloud/cloudformation: selected by \"default\"",
+      "cloud/mlmodel: selected by \"default\"",
+      "cloud/terraform: selected by \"default\"",
       "dataset/file: selected by \"default\"",
       "frozen/pyinstaller: selected by \"default\"",
       "gosrc/ast: selected by \"default\"",
@@ -292,6 +296,30 @@
       "ruleengine: selected by \"default\""
     ],
     "detectors": [
+      {
+        "id": "cloud/azureml",
+        "invocations": 0,
+        "findings": 0,
+        "ns": 0
+      },
+      {
+        "id": "cloud/cloudformation",
+        "invocations": 2,
+        "findings": 0,
+        "ns": 0
+      },
+      {
+        "id": "cloud/mlmodel",
+        "invocations": 0,
+        "findings": 0,
+        "ns": 0
+      },
+      {
+        "id": "cloud/terraform",
+        "invocations": 0,
+        "findings": 0,
+        "ns": 0
+      },
       {
         "id": "dataset/file",
         "invocations": 0,

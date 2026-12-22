@@ -230,3 +230,37 @@ func TestHubModelSuppliesModelEvidence(t *testing.T) {
 		}
 	}
 }
+
+// A registry entry is a model, so it is inventory evidence (MAP-2.1). It is
+// usually the organization's own model, so it must not count as evidence that
+// THIRD-PARTY components are tracked (MAP-4.1).
+func TestRegistryModelIsNotThirdPartyEvidence(t *testing.T) {
+	const id = "airom:5555555555555555"
+	in := inv()
+	in.Components = append(in.Components, airom.Component{
+		ID: id, Kind: airom.KindRegistryModel, Name: "fraud-detector",
+	})
+	results, err := Evaluate(in, []string{"nist-ai-rmf"}, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]bool{"MAP-2.1": true, "MAP-4.1": false}
+	seen := 0
+	for _, c := range results[0].Controls {
+		w, ok := want[c.ID]
+		if !ok {
+			continue
+		}
+		seen++
+		got := false
+		for _, e := range c.Evidence {
+			got = got || string(e) == id
+		}
+		if got != w {
+			t.Errorf("%s: registry-model counted = %v, want %v", c.ID, got, w)
+		}
+	}
+	if seen != len(want) {
+		t.Fatalf("saw %d of %d controls", seen, len(want))
+	}
+}

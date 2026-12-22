@@ -169,7 +169,7 @@ func (k CanonicalKey) ID() airom.ID {
 // classOf maps kinds to identity classes.
 func classOf(kind airom.ComponentKind) string {
 	switch kind {
-	case airom.KindHostedLLM, airom.KindEmbeddingModel, airom.KindHubModel:
+	case airom.KindHostedLLM, airom.KindEmbeddingModel, airom.KindHubModel, airom.KindRegistryModel:
 		// hub-model shares the hosted-model identity class on purpose: identity
 		// is provider+name, so the same repo id seen in from_pretrained, in a
 		// hub_download and in a Dockerfile ADD is ONE component with three
@@ -206,6 +206,7 @@ var kindPrecedence = map[airom.ComponentKind]int{
 	airom.KindFramework:      2, // beats library: framework is the more specific role
 	airom.KindService:        2, // beats infra
 	airom.KindHubModel:       2, // beats hosted-llm: a hub rule knows the id is pulled and run locally
+	airom.KindRegistryModel:  2, // beats hosted-llm: a registry entry is not known to be an LLM
 	airom.KindHostedLLM:      1,
 	airom.KindLibrary:        1,
 	airom.KindInfra:          1,

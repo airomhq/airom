@@ -5,6 +5,8 @@ package all
 import (
 	"github.com/airomhq/airom/pkg/airom/detect"
 
+	"github.com/airomhq/airom/internal/detectors/cloud"
+
 	"github.com/airomhq/airom/internal/detectors/dataset"
 
 	"github.com/airomhq/airom/internal/detectors/frozen"
@@ -31,6 +33,10 @@ import (
 // (no init() registration, decision D4).
 func Builtin() []detect.Detector {
 	return []detect.Detector{
+		cloud.NewAzureML(),
+		cloud.NewCFNTemplate(),
+		cloud.NewMLmodel(),
+		cloud.NewTerraform(),
 		dataset.NewDataset(),
 		frozen.NewPyInstaller(),
 		gosrc.NewGoSource(),

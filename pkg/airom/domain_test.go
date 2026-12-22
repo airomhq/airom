@@ -63,9 +63,9 @@ func TestConfidenceBand(t *testing.T) {
 // un-gate-able with a "want one of" message that omits it.
 //
 // If you added a kind: add it to Kinds() and bump the count here and in the
-// "The fourteen component kinds" comment.
+// "The fifteen component kinds" comment.
 func TestKindsIsComplete(t *testing.T) {
-	const want = 14
+	const want = 15
 	if got := len(Kinds()); got != want {
 		t.Errorf("len(Kinds()) = %d, want %d — add the new kind to Kinds()", got, want)
 	}

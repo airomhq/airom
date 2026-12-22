@@ -116,3 +116,10 @@ def documented():
     # airom-ok: huggingface/from-pretrained
     # airom-ok: huggingface/from-pretrained-bare
     return None
+
+
+# airom: huggingface/model-id-env
+hub_env = {"HF_MODEL_ID": "mistralai/Mistral-7B-Instruct-v0.3"}
+
+# airom-ok: huggingface/model-id-env
+local_env = {"HF_MODEL_ID": "/opt/ml/model"}

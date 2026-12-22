@@ -1,0 +1,5 @@
+flavors:
+  python_function:
+    loader_module: mlflow.sklearn
+  sklearn:
+    pickled_model: model.pkl

@@ -1,0 +1,22 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Resources:
+  Pricing:
+    Type: AWS::SageMaker::Model
+    Properties:
+      ModelName: pricing-model
+      PrimaryContainer:
+        Environment:
+          HF_MODEL_ID: mistralai/Mistral-7B-Instruct-v0.3
+  Endpoint:
+    Type: AWS::SageMaker::Endpoint
+    Properties:
+      EndpointName: !Sub "${Env}-endpoint"
+  Agent:
+    Type: AWS::Bedrock::Agent
+    Properties:
+      AgentName: support
+      FoundationModel: anthropic.claude-3-5-sonnet-20240620-v1:0
+  Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: weights

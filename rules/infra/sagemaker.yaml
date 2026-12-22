@@ -1,6 +1,6 @@
 # rules/infra/sagemaker.yaml — Amazon SageMaker hosting / runtime references.
 pack: sagemaker
-version: 1
+version: 2
 rules:
   - id: sagemaker/import
     kind: service
@@ -22,3 +22,36 @@ rules:
     regions: [code, string]
     claim: { name: "sagemaker" }
     confidence: 0.7
+
+  # The endpoint an application calls. Tied to invoke_endpoint because
+  # EndpointName= alone is also Comprehend's.
+  - id: sagemaker/endpoint-name
+    kind: service
+    provider: aws-sagemaker
+    languages: [python, javascript, typescript]
+    keywords: ["invoke_endpoint", "InvokeEndpoint"]
+    pattern: '(?:\.invoke_endpoint(?:_async|_with_response_stream)?|\bInvokeEndpoint(?:Async|WithResponseStream)?Command)\s*\([^)]*?\bEndpointName\s*[=:]\s*["''](?P<endpoint>[A-Za-z0-9][A-Za-z0-9\-]*)["'']'
+    regions: [code, string]
+    claim: { name: "${endpoint}" }
+    confidence: 0.85
+
+  - id: sagemaker/endpoint-name-variable
+    kind: service
+    provider: aws-sagemaker
+    languages: [python, javascript, typescript]
+    keywords: ["invoke_endpoint", "InvokeEndpoint"]
+    pattern: '(?:\.invoke_endpoint(?:_async|_with_response_stream)?|\bInvokeEndpoint(?:Async|WithResponseStream)?Command)\s*\([^)]*?\bEndpointName\s*[=:]\s*(?P<endpoint>[A-Za-z_][\w.]*)'
+    resolve: { endpoint: '[A-Za-z0-9][A-Za-z0-9\-]*' }
+    regions: [code]
+    claim: { name: "${endpoint}" }
+    confidence: 0.75
+
+  # JumpStart catalog ids, model packages by ARN, and create_model(ModelName=).
+  - id: sagemaker/model-name
+    kind: registry-model
+    provider: aws-sagemaker
+    keywords: ["JumpStartModel", ":model-package/", "create_model"]
+    pattern: '(?:\bJumpStartModel\s*\([^)]*?\bmodel_id\s*=\s*["'']|\barn:aws[\w\-]*:sagemaker:[\w\-]*:\d*:model-package/|\.create_model\s*\([^)]*?\bModelName\s*=\s*["''])(?P<model>[A-Za-z0-9][A-Za-z0-9\-]*)'
+    regions: [code, string]
+    claim: { name: "${model}" }
+    confidence: 0.85

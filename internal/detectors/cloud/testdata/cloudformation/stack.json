@@ -1,0 +1,8 @@
+{
+  "Resources": {
+    "Fraud": {
+      "Type": "AWS::SageMaker::Endpoint",
+      "Properties": { "EndpointName": "fraud-endpoint" }
+    }
+  }
+}

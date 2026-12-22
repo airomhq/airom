@@ -1,6 +1,6 @@
 # rules/infra/azureml.yaml — Azure Machine Learning serving references.
 pack: azureml
-version: 1
+version: 2
 rules:
   - id: azureml/import
     kind: service
@@ -21,3 +21,27 @@ rules:
     regions: [code]
     claim: { name: "azure-ml" }
     confidence: 0.7
+
+  # azureml:<name>:<version> also names environments, data and components, so
+  # the short form counts only when assigned to something called a model. A
+  # registry URI says /models/ itself.
+  - id: azureml/model-reference
+    kind: registry-model
+    provider: azure-ml
+    keywords: ["azureml:"]
+    pattern: '(?:(?i:\bmodel\w*)["'']?\s*[=:]\s*["'']azureml:|\bazureml://registries/[\w\-]+/models/)(?P<model>[A-Za-z0-9][\w.\-]*)(?::\d+|@\w+|/(?:versions|labels)/)'
+    regions: [code, string]
+    claim: { name: "${model}" }
+    confidence: 0.85
+
+  # ml_client.models.get(name="x", version="4"). version=/label= is what makes
+  # this Azure ML's call rather than another SDK's models.get.
+  - id: azureml/models-get
+    kind: registry-model
+    provider: azure-ml
+    languages: [python]
+    keywords: ["models.get"]
+    pattern: '\.models\.get\s*\(\s*(?:name\s*=\s*)?["''](?P<model>[A-Za-z0-9][\w.\-]*)["'']\s*,\s*(?:version|label)\s*='
+    regions: [code, string]
+    claim: { name: "${model}" }
+    confidence: 0.8

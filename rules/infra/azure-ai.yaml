@@ -1,0 +1,14 @@
+# rules/infra/azure-ai.yaml — Azure AI services (Language, Vision, Speech, …).
+# Azure OpenAI and Azure ML have packs of their own.
+pack: azure-ai
+version: 1
+rules:
+  - id: azure-ai/import
+    kind: service
+    provider: azure
+    languages: [python]
+    keywords: ["azure.ai.", "azure.cognitiveservices."]
+    pattern: '\b(?:import|from)\s+azure\.(?:ai\.(?P<ai>textanalytics|formrecognizer|documentintelligence|vision|translation|contentsafety|inference|projects|language)|cognitiveservices\.(?P<cog>speech|vision|language|knowledge))\b'
+    regions: [code]
+    claim: { name: "azure-ai-${ai}${cog}" }
+    confidence: 0.75

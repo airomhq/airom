@@ -125,6 +125,17 @@ rules:
     claim: { name: "${model}" }
     confidence: 0.75
 
+  # HF_MODEL_ID configures the Hugging Face containers on SageMaker and Azure:
+  # env={"HF_MODEL_ID": "org/name"} or os.environ["HF_MODEL_ID"] = "org/name".
+  - id: huggingface/model-id-env
+    kind: hub-model
+    provider: huggingface
+    keywords: ["HF_MODEL_ID"]
+    pattern: '\bHF_MODEL_ID["'']?\]?\s*[:=]\s*["''](?P<model>[a-zA-Z0-9][\w.\-]*/[\w.\-]+)["'']'
+    regions: [code, string]
+    claim: { name: "${model}" }
+    confidence: 0.85
+
   # A Hub URL that addresses WEIGHTS names a model. The repo id may be one
   # segment (bert-base-uncased) or two (meta-llama/Llama-2-7b-hf), so the path
   # shape alone cannot say what kind of repo it is: huggingface.co/datasets/…

@@ -1,0 +1,12 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+compute: azureml:cpu-cluster
+inputs:
+  base:
+    type: custom_model
+    path: azureml://registries/azureml-meta/models/Llama-3-8B/versions/2
+  scorer:
+    type: mlflow_model
+    path: azureml:scorer@champion
+  rows:
+    type: uri_folder
+    path: azureml:training-rows:7
