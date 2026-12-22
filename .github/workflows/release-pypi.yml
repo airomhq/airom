@@ -233,7 +233,7 @@ jobs:
           # with no runner assigned while every other label picked up in
           # seconds. macos-15-intel is the current Intel image.
           - { id: macos-x86_64,        runs-on: macos-15-intel }
-          - { id: macos-arm64,         runs-on: macos-latest }
+          - { id: macos-arm64,         runs-on: macos-15 }
           - { id: windows-x86_64,      runs-on: windows-latest }
           - { id: windows-arm64,       runs-on: windows-11-arm }
     steps:
