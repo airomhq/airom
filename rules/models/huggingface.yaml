@@ -62,19 +62,68 @@ rules:
     claim: { name: "${model}" }
     confidence: 0.85
 
+  # transformers.js (and Python's positional form): pipeline(task, "org/name").
+  # Only the second argument, and only with a slash: two bare strings passed to
+  # something called pipeline() are not self-evidently a task and a model.
+  - id: huggingface/pipeline-positional
+    kind: hub-model
+    provider: huggingface
+    languages: [python, javascript, typescript]
+    keywords: ["pipeline("]
+    pattern: '\bpipeline\s*\(\s*["''][\w\-]+["'']\s*,\s*["''](?P<model>[a-zA-Z0-9][\w.\-]*/[\w.\-]+)["'']'
+    regions: [code, string]
+    claim: { name: "${model}" }
+    confidence: 0.85
+
   # huggingface_hub helpers. A model pulled with hf_hub_download or
   # snapshot_download is as present in the system as one loaded by
   # from_pretrained — it just arrives through a different door, and neither
   # rule above watched that door.
+  #
+  # repo_id is also the first positional argument. The same helpers fetch
+  # datasets and spaces, and only repo_type says so, so the match runs on
+  # through the argument list for `exclude` to see it.
   - id: huggingface/hub-download
     kind: hub-model
     provider: huggingface
     languages: [python, javascript, typescript, go, java, rust, csharp, kotlin]
     keywords: ["hf_hub_download", "snapshot_download"]
-    pattern: '\b(?:hf_hub_download|snapshot_download)\s*\([^)]*?\brepo_id\s*=\s*["''](?P<model>[a-zA-Z][\w.\-]*(?:/[\w.\-]+)?)["'']'
+    pattern: '\b(?:hf_hub_download|snapshot_download)\s*\(\s*(?:[^)]*?\brepo_id\s*=\s*)?["''](?P<model>[a-zA-Z0-9][\w.\-]*(?:/[\w.\-]+)?)["''][^)]*'
+    exclude: '\brepo_type\s*=\s*["''](?:dataset|space)["'']'
     regions: [code, string]
     claim: { name: "${model}" }
     confidence: 0.85
+
+  # InferenceClient("org/name") / InferenceClient(model="org/name"). The
+  # inference-endpoints pack records the service; this records WHICH model it is
+  # asked for. The argument may also be an endpoint URL, which the character
+  # class refuses.
+  - id: huggingface/inference-client-model
+    kind: hub-model
+    provider: huggingface
+    languages: [python, javascript, typescript]
+    keywords: ["InferenceClient"]
+    pattern: '\b(?:Async)?InferenceClient\s*\(\s*(?:[^)]*?\bmodel\s*=\s*)?["''](?P<model>[a-zA-Z0-9][\w.\-]*/[\w.\-]+)["'']'
+    regions: [code, string]
+    claim: { name: "${model}" }
+    confidence: 0.85
+
+  # The same calls with the id held in a constant: MODEL_ID = "org/name", then
+  # from_pretrained(MODEL_ID). `resolve` looks the identifier up in this file's
+  # assignments; one that is missing, assigned two different values, or not
+  # shaped like org/name claims nothing. The slash is required because a
+  # variable passed here often holds a local directory name.
+  - id: huggingface/model-variable
+    kind: hub-model
+    provider: huggingface
+    languages: [python, javascript, typescript]
+    keywords: ["from_pretrained", "pipeline(", "hf_hub_download", "snapshot_download", "InferenceClient"]
+    pattern: '(?:\.from_pretrained\s*\(\s*(?:pretrained_model_name_or_path\s*=\s*)?|\bpipeline\s*\(\s*(?:[^)]*?\bmodel\s*=\s*|["''][\w\-]+["'']\s*,\s*)|\b(?:hf_hub_download|snapshot_download)\s*\(\s*(?:[^)]*?\brepo_id\s*=\s*)?|\b(?:Async)?InferenceClient\s*\(\s*(?:[^)]*?\bmodel\s*=\s*)?)(?P<model>[A-Za-z_][\w.]*)\s*(?:,[^)]*|\))'
+    exclude: '\brepo_type\s*=\s*["''](?:dataset|space)["'']'
+    resolve: { model: '[a-zA-Z0-9][\w.\-]*/[\w.\-]+' }
+    regions: [code, string]
+    claim: { name: "${model}" }
+    confidence: 0.75
 
   # A Hub URL that addresses WEIGHTS names a model. The repo id may be one
   # segment (bert-base-uncased) or two (meta-llama/Llama-2-7b-hf), so the path
@@ -82,9 +131,8 @@ rules:
   # and /spaces/… have exactly the same shape, and claiming a dataset as a
   # model would be worse than missing it.
   #
-  # RE2 has no negative lookahead and the rule schema has no exclusion field,
-  # so the namespace cannot be subtracted. The weights EXTENSION is what
-  # separates them instead, and it is the better signal anyway: a URL ending in
+  # So the weights EXTENSION is what separates them, and it is a better signal
+  # than excluding namespaces: a URL ending in
   # .safetensors or .gguf is a model file whatever namespace it sits in, and a
   # dataset's .parquet or .json never matches.
   - id: huggingface/hub-url

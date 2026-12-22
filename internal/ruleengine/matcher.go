@@ -35,6 +35,8 @@ const (
 type compiledRule struct {
 	EffectiveRule
 	re         *regexp.Regexp
+	exclude    *regexp.Regexp            // nil = no exclusion
+	resolve    map[string]*regexp.Regexp // group → full-match regex for its resolved value
 	kind       airom.ComponentKind
 	langs      map[detect.Language]bool // nil = all supported
 	regionMask uint8
@@ -79,6 +81,21 @@ func Compile(rs *Ruleset) (*Matcher, error) {
 			kind:          ruleExpressibleKinds[er.Kind],
 			regionMask:    regionMaskOf(er.Regions),
 		}
+		if er.Exclude != "" {
+			if cr.exclude, err = regexp.Compile(er.Exclude); err != nil {
+				return nil, fmt.Errorf("rule %q: exclude: %w", er.ID, err) // unreachable post-validate
+			}
+		}
+		for g, valueRe := range er.Resolve {
+			vre, err := compileFull(valueRe)
+			if err != nil {
+				return nil, fmt.Errorf("rule %q: resolve.%s: %w", er.ID, g, err) // unreachable post-validate
+			}
+			if cr.resolve == nil {
+				cr.resolve = map[string]*regexp.Regexp{}
+			}
+			cr.resolve[g] = vre
+		}
 		if len(er.Languages) > 0 {
 			cr.langs = map[detect.Language]bool{}
 			for _, l := range er.Languages {
@@ -122,6 +139,11 @@ func Compile(rs *Ruleset) (*Matcher, error) {
 	}
 	sort.Slice(m.langUnion, func(i, j int) bool { return m.langUnion[i] < m.langUnion[j] })
 	return m, nil
+}
+
+// compileFull compiles a regex that must match its whole input.
+func compileFull(expr string) (*regexp.Regexp, error) {
+	return regexp.Compile(`^(?:` + expr + `)$`)
 }
 
 // Hash returns the effective-ruleset content hash (cache-namespace
@@ -179,7 +201,7 @@ func (d *Detector) ID() string { return "ruleengine" }
 // Version implements detect.Detector. The ruleset CONTENT hash drives cache
 // invalidation (self-invalidating rules); this version covers engine
 // behavior itself.
-func (d *Detector) Version() int { return 1 }
+func (d *Detector) Version() int { return 2 }
 
 // Tags marks the detector for selection expressions.
 func (d *Detector) Tags() []string { return []string{"rules"} }
@@ -311,12 +333,28 @@ func foldForPrefilter(b []byte) []byte {
 
 // finding builds one Finding from one regex match.
 func (d *Detector) finding(r *compiledRule, buf, capBuf, content []byte, match []int, resolve assignResolver) (detect.Finding, bool) {
+	if r.exclude != nil && r.exclude.Match(buf[match[0]:match[1]]) {
+		return detect.Finding{}, false
+	}
+
 	fields := map[string]string{}
 	for gi, name := range r.re.SubexpNames() {
 		if name == "" || 2*gi+1 >= len(match) || match[2*gi] < 0 {
 			continue
 		}
 		fields[name] = string(buf[match[2*gi]:match[2*gi+1]])
+	}
+
+	for group, valueRe := range r.resolve {
+		ident, captured := fields[group]
+		if !captured {
+			continue // group did not participate in this match
+		}
+		lit, ok := resolve(ident)
+		if !ok || !valueRe.MatchString(lit) {
+			return detect.Finding{}, false // refusal over guessing
+		}
+		fields[group] = lit
 	}
 
 	name := expand(r.Claim.Name, fields)
@@ -486,13 +524,13 @@ type assignResolver func(ident string) (string, bool)
 var barewordRe = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*$`)
 
 // assignRe matches one single-literal assignment STATEMENT: IDENT = "lit" /
-// IDENT := 'lit' / IDENT: T = "lit" / ident = 3.5. Anchored to statement
+// IDENT := 'lit' / IDENT: T = "lit" / const IDENT = "lit" / ident = 3.5. Anchored to statement
 // position (line start or `;`) and terminated at statement end, so call-site
 // kwargs (`f(model="x")`), default args, tuple RHS elements, and composed
 // values ("x" + v, f-strings) never enter the map. `==` never matches: the
 // value alternatives cannot begin with `=`.
 var assignRe = regexp.MustCompile(
-	`(?m)(?:^|;)[ \t]*([A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*)[ \t]*(?::[^=\n]{0,40})?=[ \t]*` +
+	`(?m)(?:^|;)[ \t]*(?:(?:export|const|let|var|val)[ \t]+)*([A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*)[ \t]*(?::[^=\n]{0,40})?=[ \t]*` +
 		`("[^"\n]*"|'[^'\n]*'|[0-9][0-9_.]*)[ \t\r]*($|[;#]|//)`,
 )
 

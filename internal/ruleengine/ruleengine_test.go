@@ -819,3 +819,72 @@ URL = "https://huggingface.co/gpt2/resolve/main/model.safetensors"
 		}
 	}
 }
+
+// A rule may opt in to looking its captured identifier up in the file's
+// assignments. Anything short of one unambiguous, well-shaped value claims
+// nothing.
+func TestResolveGroup(t *testing.T) {
+	m := loadTestPack(t, `
+pack: p
+version: 1
+rules:
+  - id: p/var
+    kind: hub-model
+    keywords: ["load("]
+    pattern: '\bload\((?P<model>[A-Za-z_][\w.]*)[^)]*\)'
+    exclude: 'skip=True'
+    resolve: { model: '[\w\-]+/[\w\-]+' }
+    regions: [code, string]
+    claim: { name: "${model}" }
+    confidence: 0.7
+`)
+	cases := []struct{ name, path, src, want string }{
+		{"python constant", "a.py", "M = \"org/m\"\nload(M)\n", "org/m"},
+		{"attribute", "a.py", "self.m = \"org/m\"\nload(self.m)\n", "org/m"},
+		{"js const", "a.js", "const M = \"org/m\";\nload(M);\n", "org/m"},
+		{"ts exported typed const", "a.ts", "export const M: string = 'org/m';\nload(M);\n", "org/m"},
+
+		{"unassigned", "a.py", "load(M)\n", ""},
+		{"ambiguous", "a.py", "M = \"org/a\"\nM = \"org/b\"\nload(M)\n", ""},
+		{"computed", "a.py", "M = \"org/\" + name\nload(M)\n", ""},
+		{"value refused by the regex", "a.py", "M = \"./org/m\"\nload(M)\n", ""},
+		{"assignment only in a comment", "a.py", "# M = \"org/m\"\nload(M)\n", ""},
+		{"excluded", "a.py", "M = \"org/m\"\nload(M, skip=True)\n", ""},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			got := ""
+			for _, f := range detectOn(t, m, tc.path, tc.src) {
+				got += f.Claim.Name
+				if f.Occurrence.Fields["model"] != f.Claim.Name {
+					t.Errorf("model field = %q, claim = %q", f.Occurrence.Fields["model"], f.Claim.Name)
+				}
+			}
+			if got != tc.want {
+				t.Errorf("claimed %q, want %q", got, tc.want)
+			}
+		})
+	}
+}
+
+func TestExcludeAndResolveValidation(t *testing.T) {
+	base := Rule{
+		ID: "p/r", Kind: "hub-model", Keywords: []string{"k"},
+		Pattern: `(?P<model>\w+)`, Claim: ClaimTmpl{Name: "${model}"}, Confidence: 0.5,
+	}
+	if err := validateRule(base); err != nil {
+		t.Fatalf("base rule: %v", err)
+	}
+	for name, mutate := range map[string]func(*Rule){
+		"bad exclude":        func(r *Rule) { r.Exclude = "(" },
+		"unknown group":      func(r *Rule) { r.Resolve = map[string]string{"nope": "x"} },
+		"empty value regex":  func(r *Rule) { r.Resolve = map[string]string{"model": ""} },
+		"broken value regex": func(r *Rule) { r.Resolve = map[string]string{"model": "("} },
+	} {
+		r := base
+		mutate(&r)
+		if validateRule(r) == nil {
+			t.Errorf("%s: accepted", name)
+		}
+	}
+}

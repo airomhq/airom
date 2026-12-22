@@ -10,7 +10,7 @@ import (
 
 // Dockerfile detects AI serving infrastructure declared in a Dockerfile:
 // recognized base images, AI environment variables, and models baked into the
-// image from a Hugging Face Hub weights URL.
+// image from a Hugging Face Hub weights URL or passed to a model server.
 type Dockerfile struct{}
 
 // NewDockerfile constructs the Dockerfile detector.
@@ -20,7 +20,7 @@ func NewDockerfile() *Dockerfile { return &Dockerfile{} }
 func (*Dockerfile) ID() string { return "infra/dockerfile" }
 
 // Version participates in the cache key; bump on any behavior change.
-func (*Dockerfile) Version() int { return 2 }
+func (*Dockerfile) Version() int { return 3 }
 
 // Selector routes Dockerfiles by basename and the *.Dockerfile convention.
 func (*Dockerfile) Selector() detect.Selector {
@@ -43,6 +43,7 @@ func (d *Dockerfile) DetectFile(_ context.Context, f *detect.File) ([]detect.Fin
 	var extra []detect.Finding
 	seen := map[string]bool{}
 	var cur *hit
+	var args modelArgScanner
 
 	for i, raw := range strings.Split(string(content), "\n") {
 		line := strings.TrimSpace(strings.TrimSuffix(raw, "\r"))
@@ -61,6 +62,13 @@ func (d *Dockerfile) DetectFile(_ context.Context, f *detect.File) ([]detect.Fin
 			extra = append(extra, hubModelFinding(id, i+1))
 		}
 
+		for _, id := range args.scan(line) {
+			if !seen["hf:"+id] {
+				seen["hf:"+id] = true
+				extra = append(extra, hubModelFinding(id, i+1))
+			}
+		}
+
 		keyword, arg, _ := strings.Cut(line, " ")
 		switch strings.ToUpper(keyword) {
 		case "FROM":
@@ -69,7 +77,9 @@ func (d *Dockerfile) DetectFile(_ context.Context, f *detect.File) ([]detect.Fin
 			// port/env leaks onto an earlier recognized AI base image. (Phase 10
 			// review, detectors finding.)
 			cur = nil
-			if tool, kind, prov, ok := matchImage(arg); ok && !seen[tool] {
+			tool, kind, prov, ok := matchImage(arg)
+			args.setImage(tool)
+			if ok && !seen[tool] {
 				seen[tool] = true
 				cur = newHit(tool, kind, prov, i+1, 0.75)
 				hits = append(hits, cur)

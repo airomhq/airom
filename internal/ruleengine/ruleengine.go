@@ -36,17 +36,26 @@ type Pack struct {
 
 // Rule is one declarative detection.
 type Rule struct {
-	ID            string         `yaml:"id" json:"id"`
-	Kind          string         `yaml:"kind" json:"kind"`
-	Provider      string         `yaml:"provider" json:"provider,omitempty"`
-	Languages     []string       `yaml:"languages" json:"languages,omitempty"`
-	Keywords      []string       `yaml:"keywords" json:"keywords"`
-	Pattern       string         `yaml:"pattern" json:"pattern"`
-	Regions       []string       `yaml:"regions" json:"regions,omitempty"`
-	Claim         ClaimTmpl      `yaml:"claim" json:"claim"`
-	Relations     []RelationTmpl `yaml:"relations" json:"relations,omitempty"`
-	CaptureParams *CaptureParams `yaml:"capture_params" json:"captureParams,omitempty"`
-	Confidence    float64        `yaml:"confidence" json:"confidence"`
+	ID        string   `yaml:"id" json:"id"`
+	Kind      string   `yaml:"kind" json:"kind"`
+	Provider  string   `yaml:"provider" json:"provider,omitempty"`
+	Languages []string `yaml:"languages" json:"languages,omitempty"`
+	Keywords  []string `yaml:"keywords" json:"keywords"`
+	Pattern   string   `yaml:"pattern" json:"pattern"`
+	Regions   []string `yaml:"regions" json:"regions,omitempty"`
+	// Exclude drops a match whose own text also matches this regex. RE2 has no
+	// negative lookahead, so "this call, unless it says repo_type=dataset"
+	// cannot be written in Pattern alone.
+	Exclude string `yaml:"exclude" json:"exclude,omitempty"`
+	// Resolve maps a named group that captures an IDENTIFIER to the regex its
+	// value must match in full. The identifier is replaced by the literal it is
+	// assigned in the same file; an unresolvable, ambiguous, or non-matching
+	// value drops the match.
+	Resolve       map[string]string `yaml:"resolve" json:"resolve,omitempty"`
+	Claim         ClaimTmpl         `yaml:"claim" json:"claim"`
+	Relations     []RelationTmpl    `yaml:"relations" json:"relations,omitempty"`
+	CaptureParams *CaptureParams    `yaml:"capture_params" json:"captureParams,omitempty"`
+	Confidence    float64           `yaml:"confidence" json:"confidence"`
 	// Risk, when set, attaches an artifact-risk (docs/risks.md) to the
 	// component this rule claims — the mechanism for code-level risks such as
 	// an unsafe deserialization call site. Must be a known catalog RiskID.
@@ -385,11 +394,26 @@ func validateRule(r Rule) error {
 		return fmt.Errorf("risk %q is not a known catalog id (see docs/risks.md)", r.Risk)
 	}
 
+	if _, err := regexp.Compile(r.Exclude); err != nil {
+		return fmt.Errorf("exclude does not compile: %w", err)
+	}
+
 	// Named-group / template cross-referencing (lint rule 5).
 	groups := map[string]bool{}
 	for _, g := range re.SubexpNames() {
 		if g != "" {
 			groups[g] = true
+		}
+	}
+	for g, valueRe := range r.Resolve {
+		if !groups[g] {
+			return fmt.Errorf("resolve references %q, which is not a named group", g)
+		}
+		if valueRe == "" {
+			return fmt.Errorf("resolve.%s must be a non-empty regex", g)
+		}
+		if _, err := compileFull(valueRe); err != nil {
+			return fmt.Errorf("resolve.%s does not compile: %w", g, err)
 		}
 	}
 	captureNames := map[string]bool{}

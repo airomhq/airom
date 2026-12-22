@@ -13,6 +13,18 @@ rules:
     claim: { name: "${model}" }
     confidence: 0.85
 
+  # SentenceTransformer(MODEL) with the id held in a constant in the same file.
+  - id: sentence-transformers/constructor-variable
+    kind: embedding-model
+    provider: sentence-transformers
+    languages: [python]
+    keywords: ["SentenceTransformer"]
+    pattern: '\bSentenceTransformer\s*\(\s*(?:model_name_or_path\s*=\s*)?(?P<model>[A-Za-z_][\w.]*)\s*[,)]'
+    resolve: { model: '[a-zA-Z0-9][\w.\-]*/[\w.\-]+' }
+    regions: [code]
+    claim: { name: "${model}" }
+    confidence: 0.75
+
   # Well-known SBERT model names anywhere (all-MiniLM-*, all-mpnet-*, all-distilroberta-*).
   - id: sentence-transformers/model-literal
     kind: embedding-model

@@ -17,7 +17,7 @@ func NewCompose() *Compose { return &Compose{} }
 func (*Compose) ID() string { return "infra/compose" }
 
 // Version participates in the cache key; bump on any behavior change.
-func (*Compose) Version() int { return 1 }
+func (*Compose) Version() int { return 2 }
 
 // Selector routes the recognized compose filenames.
 func (*Compose) Selector() detect.Selector {
@@ -45,6 +45,15 @@ func (c *Compose) DetectFile(_ context.Context, f *detect.File) ([]detect.Findin
 	var extra []detect.Finding
 	seen := map[string]bool{}
 	var cur *hit
+	var args modelArgScanner
+	servedModels := func(line string, n int) {
+		for _, id := range args.scan(line) {
+			if !seen["hf:"+id] {
+				seen["hf:"+id] = true
+				extra = append(extra, hubModelFinding(id, n))
+			}
+		}
+	}
 
 	for i, raw := range strings.Split(string(content), "\n") {
 		line := strings.TrimSpace(strings.TrimSuffix(raw, "\r"))
@@ -62,7 +71,9 @@ func (c *Compose) DetectFile(_ context.Context, f *detect.File) ([]detect.Findin
 			// one. Otherwise an unrelated later service's port/env leaks onto an
 			// earlier AI hit. (Phase 10 review, detectors finding.)
 			cur = nil
-			if tool, kind, prov, ok := matchImage(ref); ok && !seen[tool] {
+			tool, kind, prov, ok := matchImage(ref)
+			args.setImage(tool)
+			if ok && !seen[tool] {
 				seen[tool] = true
 				cur = newHit(tool, kind, prov, i+1, 0.75)
 				hits = append(hits, cur)
@@ -77,6 +88,8 @@ func (c *Compose) DetectFile(_ context.Context, f *detect.File) ([]detect.Findin
 			cur = nil
 			for _, fs := range flows {
 				tool, kind, prov, ok := matchImage(fs.image)
+				args.setImage(tool)
+				servedModels(line, i+1)
 				if !ok || seen[tool] {
 					continue
 				}
@@ -85,8 +98,10 @@ func (c *Compose) DetectFile(_ context.Context, f *detect.File) ([]detect.Findin
 				h.endpoint = fs.port
 				hits = append(hits, h)
 			}
+			args.setImage("") // a flow map ends on its own line
 			continue
 		}
+		servedModels(line, i+1)
 		if cur == nil {
 			continue
 		}

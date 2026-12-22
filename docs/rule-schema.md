@@ -41,6 +41,8 @@ loop, a parser, cross-file correlation, is a Go detector, not a rule
 | `keywords` | list of strings | **yes** | Aho–Corasick prefilter literals; **lint-rejected if missing or empty** |
 | `pattern` | string | yes | Go RE2 regex; named groups become template variables |
 | `regions` | list of strings | no | Subset of `[code, string]`; default both |
+| `exclude` | string | no | Go RE2 regex; a match whose own text also matches it is dropped |
+| `resolve` | map | no | Named group → regex; the group captures an identifier, replaced by its same-file literal |
 | `claim` | map | yes | Templated component claim |
 | `relations` | list | no | Templated relationship claims |
 | `capture_params` | map | no | Same-call-site generation-parameter capture |
@@ -236,6 +238,31 @@ anchored at statement position, call-site kwargs, default args, and tuple elemen
 bind); an identifier assigned two different literals is ambiguous and stays verbatim.
 Refusal over guessing.
 
+### `exclude`
+
+RE2 has no negative lookahead, so a pattern cannot say "this call, unless it also says X".
+`exclude` is tested against the text the pattern matched, and a hit drops the match. It sees
+nothing outside the match, so the pattern must run far enough to include the disqualifying
+text (`[^)]*` through the rest of the argument list).
+
+### `resolve`
+
+Handles values held in a constant: `MODEL_ID = "org/name"`, then `from_pretrained(MODEL_ID)`.
+
+```yaml
+pattern: '\.from_pretrained\s*\(\s*(?P<model>[A-Za-z_][\w.]*)\s*[,)]'
+resolve: { model: '[\w.\-]+/[\w.\-]+' }
+```
+
+The group captures an identifier, which is looked up in the same single-literal assignment
+map `capture_params` uses and replaced by its value. The regex must match that value in full.
+An identifier that is unassigned in the file, assigned two different literals, or assigned
+something the regex refuses drops the match.
+
+`exclude` and `resolve` are newer than v0.5.1. Packs are parsed strictly and one rejected pack
+fails the whole ruleset, so neither may be used in the airom-rules channel until the clients it
+serves understand them.
+
 ### `confidence`
 
 Float, `0 < c ≤ 0.99`, the confidence of **one sighting by this rule alone**. Rules cannot
@@ -283,7 +310,8 @@ every rules PR; command lands in Phase 3, complete validation with the Phase 5 c
 7. `relations[].target` has exactly one hint form; `from_field` references an existing
    field source.
 8. `capture_params.within_lines` ∈ [1, 64]; `names` non-empty.
-9. `confidence` ∈ (0, 0.99].
+9. `confidence` ∈ (0, 0.99]; `exclude` and `resolve` regexes compile, and `resolve` keys are
+   named groups.
 10. **≥ 1 positive and ≥ 1 negative fixture annotation per rule**; goldens up to date.
 
 <a id="the-three-rule-layers-and-merge-semantics"></a>

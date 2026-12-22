@@ -11,7 +11,16 @@ def named() -> str:
     return "sentence-transformers/all-mpnet-base-v2"
 
 
+EMBEDDER = "BAAI/bge-small-en-v1.5"
+# airom: sentence-transformers/constructor-variable
+bge = SentenceTransformer(EMBEDDER, device="cpu")
+
+
 # Negative cases below.
+
+LOCAL = "./models/finetuned"
+# airom-ok: sentence-transformers/constructor-variable
+finetuned = SentenceTransformer(LOCAL)
 
 # airom-ok: sentence-transformers/constructor
 # SentenceTransformer("all-MiniLM-L12-v2")   (comment — never scanned)

@@ -1,7 +1,7 @@
 """Hugging Face transformers usage fixture — positive and negative cases."""
 from transformers import AutoModelForCausalLM, pipeline
 from sklearn.pipeline import Pipeline
-from huggingface_hub import hf_hub_download, snapshot_download
+from huggingface_hub import InferenceClient, hf_hub_download, snapshot_download
 
 # airom: huggingface/from-pretrained
 model = AutoModelForCausalLM.from_pretrained("meta-llama/Meta-Llama-3-8B-Instruct")
@@ -30,8 +30,53 @@ snap = snapshot_download(repo_id="meta-llama/Llama-2-7b-hf")
 # airom: huggingface/hub-url
 WEIGHTS = "https://huggingface.co/bert-base-uncased/resolve/main/pytorch_model.bin"
 
+# repo_id is also the first positional argument.
+# airom: huggingface/hub-download
+snap_positional = snapshot_download("Qwen/Qwen2.5-7B-Instruct")
+
+# airom: huggingface/pipeline-positional
+embedder = pipeline("feature-extraction", "intfloat/e5-base-v2")
+
+# airom: huggingface/inference-client-model
+client = InferenceClient(model="HuggingFaceH4/zephyr-7b-beta")
+
+# Model ids are usually kept in a constant.
+MODEL_ID = "google/gemma-2-9b-it"
+# airom: huggingface/model-variable
+gemma = AutoModelForCausalLM.from_pretrained(MODEL_ID, device_map="auto")
+# airom: huggingface/model-variable
+gemma_pipe = pipeline("text-generation", model=MODEL_ID)
+# airom: huggingface/model-variable
+gemma_files = snapshot_download(MODEL_ID)
+
 
 # Negative cases below.
+
+# The same helpers fetch datasets, and only repo_type says so.
+# airom-ok: huggingface/hub-download
+corpus = snapshot_download("allenai/c4", repo_type="dataset")
+CORPUS = "allenai/dolma"
+# airom-ok: huggingface/model-variable
+corpus_var = snapshot_download(repo_id=CORPUS, repo_type="dataset")
+
+# A variable holding a path is not a hub id.
+CHECKPOINT = "./checkpoints/run7"
+# airom-ok: huggingface/model-variable
+resumed = AutoModelForCausalLM.from_pretrained(CHECKPOINT)
+
+# Two different values: which one is loaded is unknowable from the text.
+CHOICE = "org/small-model"
+CHOICE = "org/large-model"
+# airom-ok: huggingface/model-variable
+either = AutoModelForCausalLM.from_pretrained(CHOICE)
+
+# An endpoint URL is not a model id.
+# airom-ok: huggingface/inference-client-model
+endpoint = InferenceClient("https://abc.endpoints.huggingface.cloud")
+
+# Without a slash the second string is not self-evidently a model.
+# airom-ok: huggingface/pipeline-positional
+steps = pipeline("extract", "load")
 
 # airom-ok: huggingface/from-pretrained
 # AutoModel.from_pretrained("bigscience/bloom-560m")   (comment — never scanned)
