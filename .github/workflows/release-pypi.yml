@@ -40,6 +40,15 @@ on:
         type: choice
         options: [testpypi, pypi]
         default: testpypi
+      # For when GitHub has no Apple silicon runner to give. Run
+      # smoke_wheel.py on a Mac against the wheel-macos-arm64 artifact of an
+      # earlier run of the SAME commit, then pass that wheel's sha256. Builds
+      # are reproducible, so this run's wheel must match it; a different wheel
+      # fails the gate.
+      macos_arm64_sha256:
+        description: sha256 of a macos-arm64 wheel smoke-tested by hand (blank = test it here)
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -221,7 +230,9 @@ jobs:
     name: Smoke ${{ matrix.id }}
     needs: [decide, wheels]
     if: needs.decide.outputs.publish == 'true' || github.event_name == 'pull_request'
-    runs-on: ${{ matrix.runs-on }}
+    runs-on: ${{ matrix.id == 'macos-arm64' && inputs.macos_arm64_sha256 && 'ubuntu-latest' || matrix.runs-on }}
+    env:
+      HAND_TESTED_SHA256: ${{ matrix.id == 'macos-arm64' && inputs.macos_arm64_sha256 || '' }}
     strategy:
       fail-fast: false
       matrix:
@@ -246,6 +257,13 @@ jobs:
           name: wheel-${{ matrix.id }}
           path: dist
 
+      - name: Match the wheel tested by hand
+        if: env.HAND_TESTED_SHA256 != ''
+        run: |
+          set -euo pipefail
+          echo "$HAND_TESTED_SHA256  $(ls dist/*.whl)" | sha256sum --check --strict
+          echo "::notice::macos-arm64 was smoke-tested by hand, not by this run"
+
       # A venv here is CI hygiene, not an AIROM requirement: it gives a known
       # empty environment so "pip put a working airom in bin/" is the only thing
       # the result can be explained by. The package has no dependencies, so
@@ -255,6 +273,7 @@ jobs:
       # check the wheel's platform tag, so a mislabelled tag fails here rather
       # than becoming an uninstallable release.
       - name: Install the wheel and run it
+        if: env.HAND_TESTED_SHA256 == ''
         shell: bash
         env:
           VERSION: ${{ needs.decide.outputs.version }}
